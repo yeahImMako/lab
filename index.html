@@ -171,6 +171,18 @@
           <button id="admin-reset-button" type="button">게임 초기화</button>
         </header>
         <button id="admin-skip-pm11-button" type="button" disabled>PM11 스킵 · 근무 시작</button>
+        <section class="admin-scene-preview" aria-labelledby="admin-scene-preview-title">
+          <h3 id="admin-scene-preview-title">주요 장면 미리보기</h3>
+          <div class="admin-scene-preview-buttons">
+            <button type="button" data-scene-preview="main-death" disabled>정면 괴물 데스</button>
+            <button type="button" data-scene-preview="crawler-death" disabled>크롤러 데스</button>
+            <button type="button" data-scene-preview="shyboy-death" disabled>샤이 가이 데스</button>
+            <button type="button" data-scene-preview="normal-ending" disabled>노멀 엔딩</button>
+            <button type="button" data-scene-preview="hidden-ending" disabled>히든 엔딩</button>
+            <button type="button" data-scene-preview="hint-dialogue" disabled>힌트 대화</button>
+          </div>
+          <p id="admin-scene-preview-status" role="status" aria-live="polite" hidden></p>
+        </section>
         <div class="admin-day-picker" role="group" aria-label="시작 Day 선택">
           <span>Day 선택</span>
           <div class="admin-day-buttons">

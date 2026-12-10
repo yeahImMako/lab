@@ -148,6 +148,16 @@ const GAME_FLOW_CONFIG = {
   transitionSeconds: 0.6,
   timeMultiplier: 2,
   adminTimeMultiplier: 10,
+  scenePreviewCountdownSeconds: 5,
+};
+
+const SCENE_PREVIEW_EVENTS = {
+  "main-death": { type: "death", monster: "main" },
+  "crawler-death": { type: "death", monster: "crawler" },
+  "shyboy-death": { type: "death", monster: "shyboy" },
+  "normal-ending": { type: "ending", day: 5, kind: "normal" },
+  "hidden-ending": { type: "ending", day: 4, kind: "hidden" },
+  "hint-dialogue": { type: "hint", day: 4 },
 };
 
 const DEATH_CONFIG = {
@@ -225,6 +235,12 @@ const adminCrawlerStageValue = document.querySelector("#admin-crawler-stage");
 const adminCrawlerPendingValue = document.querySelector("#admin-crawler-pending");
 const adminResetButton = document.querySelector("#admin-reset-button");
 const adminSkipPm11Button = document.querySelector("#admin-skip-pm11-button");
+const adminScenePreviewButtons = Array.from(
+  document.querySelectorAll("[data-scene-preview]"),
+);
+const adminScenePreviewStatus = document.querySelector(
+  "#admin-scene-preview-status",
+);
 const adminDayButtons = Array.from(
   document.querySelectorAll(".admin-day-button"),
 );
@@ -463,6 +479,9 @@ let affection = DIALOGUE_CONFIG.affection.initial;
 let gameReady = false;
 let isAdminMode = false;
 let gameFlowPhase = "menu";
+let scenePreviewKind = null;
+let scenePreviewCountdownSeconds = 0;
+let scenePreviewEventStarted = false;
 let factConfirmed = false;
 let registrationComposing = false;
 let pendingTitleStart = null;
@@ -726,8 +745,15 @@ const dialogueHandlers = {
   onGameEvent: handleDialogueGameEvent,
   onWorkStartReady() {},
   onDataLoaded: updateAdminPanel,
-  onStateChange() {
+  onStateChange(state) {
     updateAdminPanel();
+    if (
+      scenePreviewKind === "hint-dialogue" &&
+      scenePreviewEventStarted &&
+      state?.flags?.includes("day4.hint.completed")
+    ) {
+      finishScenePreview();
+    }
   },
 };
 
@@ -766,6 +792,12 @@ const computerUI = createComputerUI({
 const narrativeEnding = createNarrativeEnding(dialogueSystem, () => {
   gameFlowPhase = "ending-complete";
   updateDialogueTestState();
+  if (
+    scenePreviewEventStarted &&
+    SCENE_PREVIEW_EVENTS[scenePreviewKind]?.type === "ending"
+  ) {
+    finishScenePreview();
+  }
 }, formatStaffText);
 if (isDialogueDevMode) {
   testDialogueSystem = new DialogueSystem({
@@ -1371,7 +1403,24 @@ function updateAdminPanel() {
     return;
   }
 
-  adminSkipPm11Button.disabled = gameFlowPhase !== "standby";
+  adminSkipPm11Button.disabled =
+    gameFlowPhase !== "standby" || scenePreviewKind !== null;
+  for (const button of adminScenePreviewButtons) {
+    button.disabled = scenePreviewKind !== null;
+  }
+  adminAffectionRange.disabled = scenePreviewKind !== null;
+  adminAffectionInput.disabled = scenePreviewKind !== null;
+  for (const button of adminDayButtons) {
+    button.disabled = scenePreviewKind !== null;
+  }
+  if (scenePreviewKind !== null && !scenePreviewEventStarted) {
+    adminScenePreviewStatus.textContent =
+      `${Math.ceil(scenePreviewCountdownSeconds)}초 후 장면 시작 · 일반 근무 속도`;
+    adminScenePreviewStatus.hidden = false;
+  } else {
+    adminScenePreviewStatus.textContent = "";
+    adminScenePreviewStatus.hidden = true;
+  }
   const probabilities = getTriggerProbabilities();
   const yellowElapsed =
     gasEnabled && yellowDefenseActivatedAt !== null
@@ -1489,6 +1538,164 @@ function resetStageSystems() {
   updateElapsedTime();
 }
 
+function beginScenePreview(kind) {
+  const previewEvent = SCENE_PREVIEW_EVENTS[kind];
+  if (!isAdminMode || !previewEvent || scenePreviewKind !== null) {
+    return;
+  }
+
+  scenePreviewKind = kind;
+  scenePreviewCountdownSeconds =
+    GAME_FLOW_CONFIG.scenePreviewCountdownSeconds;
+  scenePreviewEventStarted = false;
+  if (previewEvent.day) {
+    dayNumber = previewEvent.day;
+  }
+  if (previewEvent.type === "hint") {
+    affection = DIALOGUE_CONFIG.affection.maximum;
+  }
+
+  clearGameTestOverrides();
+  if (isDialogueDevMode) {
+    dialogueDevPanel.hidden = true;
+  }
+  if (document.activeElement instanceof HTMLElement) {
+    document.activeElement.blur();
+  }
+
+  stopAmbientSound();
+  computerUI.close({ restoreFocus: false });
+  dialogueSystem.stopForDeath();
+  dialogueSystem.resetForNewGame();
+  narrativeEnding.reset();
+  resetRadioConversation();
+  if (deathSequence) {
+    deathGeneration += 1;
+    stopEffectSound(deathSequence.audio);
+    deathSequence = undefined;
+  }
+
+  container.classList.remove("death-active");
+  deathFade.classList.remove("is-visible");
+  gameOverOverlay.hidden = true;
+  endingChoice.hidden = true;
+  document.querySelector("#ending-choice-error").hidden = true;
+  transitionOverlay.hidden = true;
+  transitionOverlay.classList.remove("visible");
+  titleEntryFade.hidden = true;
+  titleEntryFade.classList.remove("is-revealing");
+  startScreen.hidden = true;
+  elapsedTimeDisplay.hidden = false;
+  turnDirection = 0;
+  currentYaw = 0;
+  if (activeCamera && baseCameraQuaternion) {
+    activeCamera.quaternion.copy(baseCameraQuaternion);
+  }
+
+  factConfirmed = false;
+  folderSecurity.failuresToday = 0;
+  folderSecurity.hintRevealed = false;
+  folderSecurity.unlocked = false;
+  dayCheckpoint = undefined;
+  gameFlowPhase = "standby";
+  flowTimer = 0;
+  resetStageSystems();
+  enterWorkStartPhase();
+  dialogueSystem.skipPrework();
+  if (!startWork()) {
+    console.error(`[Scene Preview] Could not start ${kind}.`);
+    finishScenePreview();
+    return;
+  }
+  startAmbientSound();
+  adminPanel.hidden = false;
+  updateAdminPanel();
+}
+
+function launchScenePreview() {
+  const previewEvent = SCENE_PREVIEW_EVENTS[scenePreviewKind];
+  if (!previewEvent || scenePreviewEventStarted) {
+    return;
+  }
+
+  scenePreviewEventStarted = true;
+  adminScenePreviewStatus.textContent = "";
+  adminScenePreviewStatus.hidden = true;
+  adminPanel.hidden = true;
+  if (document.activeElement instanceof HTMLElement) {
+    document.activeElement.blur();
+  }
+
+  let started = false;
+  if (previewEvent.type === "death") {
+    started = startDeathSequence(previewEvent.monster);
+  } else if (previewEvent.type === "ending") {
+    started = beginNarrativeEnding(previewEvent.kind);
+    document.querySelector("#dialogue-dev-reset-ending").hidden = true;
+  } else if (previewEvent.type === "hint") {
+    started = dialogueSystem.startDay4HintDialogue({ restart: true });
+  }
+
+  if (!started) {
+    console.error(`[Scene Preview] Could not launch ${scenePreviewKind}.`);
+    finishScenePreview();
+  }
+}
+
+function updateScenePreview(deltaSeconds) {
+  if (scenePreviewKind === null || scenePreviewEventStarted) {
+    return;
+  }
+  scenePreviewCountdownSeconds = Math.max(
+    0,
+    scenePreviewCountdownSeconds - deltaSeconds,
+  );
+  if (scenePreviewCountdownSeconds === 0) {
+    launchScenePreview();
+  }
+}
+
+function finishScenePreview() {
+  if (scenePreviewKind === null) {
+    return;
+  }
+
+  scenePreviewKind = null;
+  scenePreviewCountdownSeconds = 0;
+  scenePreviewEventStarted = false;
+  if (deathSequence) {
+    deathGeneration += 1;
+    stopEffectSound(deathSequence.audio);
+    deathSequence = undefined;
+  }
+  narrativeEnding.reset();
+  container.classList.remove("death-active");
+  deathFade.classList.remove("is-visible");
+  gameOverOverlay.hidden = true;
+  endingChoice.hidden = true;
+  transitionOverlay.hidden = true;
+  transitionOverlay.classList.remove("visible");
+  factConfirmed = false;
+  folderSecurity.failuresToday = 0;
+  folderSecurity.hintRevealed = false;
+  folderSecurity.unlocked = false;
+  resetRadioConversation();
+  dialogueSystem.resetForNewGame();
+  resetStageSystems();
+  turnDirection = 0;
+  currentYaw = 0;
+  if (activeCamera && baseCameraQuaternion) {
+    activeCamera.quaternion.copy(baseCameraQuaternion);
+  }
+  gameFlowPhase = "standby";
+  flowTimer = 0;
+  enterWorkStartPhase();
+  startAmbientSound();
+  adminPanel.hidden = false;
+  updateAdminPanel();
+  adminScenePreviewButtons[0]?.focus();
+}
+
 function showDayTitle(day) {
   computerUI.close();
   transitionOverlay.hidden = false;
@@ -1522,6 +1729,9 @@ function startGame(adminMode, enteredName, staffId) {
     return;
   }
 
+  scenePreviewKind = null;
+  scenePreviewCountdownSeconds = 0;
+  scenePreviewEventStarted = false;
   if (!enteredName) {
     console.error("[Game] Cannot start without a player name.");
     return;
@@ -1571,6 +1781,11 @@ function resetGame() {
     return;
   }
 
+  scenePreviewKind = null;
+  scenePreviewCountdownSeconds = 0;
+  scenePreviewEventStarted = false;
+  adminScenePreviewStatus.textContent = "";
+  adminScenePreviewStatus.hidden = true;
   stopAmbientSound();
   computerUI.close();
   folderSecurity.failuresToday = 0;
@@ -1757,7 +1972,9 @@ function updateGameFlow(deltaSeconds) {
     const previousGameTime = gameElapsedSeconds;
     const activeDeltaSeconds = Math.min(
       deltaSeconds * GAME_FLOW_CONFIG.timeMultiplier *
-        (isAdminMode ? GAME_FLOW_CONFIG.adminTimeMultiplier : 1),
+        (isAdminMode && scenePreviewKind === null
+          ? GAME_FLOW_CONFIG.adminTimeMultiplier
+          : 1),
       GAME_FLOW_CONFIG.ticksPerDay - gameElapsedSeconds,
     );
     gameElapsedSeconds += activeDeltaSeconds;
@@ -1780,7 +1997,9 @@ function updateGameFlow(deltaSeconds) {
         return;
       }
       processIndividualAmbientTick(processedGameSecond);
-      dialogueSystem.tryStartDay4HintDialogue();
+      if (scenePreviewKind === null) {
+        dialogueSystem.tryStartDay4HintDialogue();
+      }
       dialogueSystem.onGameTimeTick(
         processedGameSecond,
         (dayNumber - 1) * GAME_FLOW_CONFIG.ticksPerDay + processedGameSecond,
@@ -1914,7 +2133,10 @@ function updateGate(deltaSeconds) {
     }
     if (gateIsClosed) {
       const timeMultiplier = gameFlowPhase === "playing"
-        ? GAME_FLOW_CONFIG.timeMultiplier * (isAdminMode ? GAME_FLOW_CONFIG.adminTimeMultiplier : 1)
+        ? GAME_FLOW_CONFIG.timeMultiplier *
+          (isAdminMode && scenePreviewKind === null
+            ? GAME_FLOW_CONFIG.adminTimeMultiplier
+            : 1)
         : 1;
       const fadeDistance = GAME_CONFIG.gate.speed * timeMultiplier * GAME_CONFIG.gate.closingSoundFadeSeconds;
       doorAudio.volume =
@@ -2516,6 +2738,12 @@ function updateDeathSequence(deltaSeconds) {
       gameOverDay.textContent = `DAY ${String(dayNumber).padStart(2, "0")}`;
       gameOverOverlay.hidden = false;
       gameOverRestart.focus();
+      if (
+        scenePreviewEventStarted &&
+        SCENE_PREVIEW_EVENTS[scenePreviewKind]?.type === "death"
+      ) {
+        finishScenePreview();
+      }
     }
   }
 }
@@ -2928,6 +3156,7 @@ function animate() {
 
   if (gameReady) {
     updateGameFlow(deltaSeconds);
+    updateScenePreview(deltaSeconds);
     updateAdminPanel();
     if (isDialogueDevMode && !dialogueDevPanel.hidden && isAdminMode) {
       monsterDebugElapsed += deltaSeconds;
@@ -3081,6 +3310,11 @@ titleEntryFade.addEventListener("transitionend", () => {
   }
 });
 adminResetButton.addEventListener("click", resetGame);
+for (const button of adminScenePreviewButtons) {
+  button.addEventListener("click", () =>
+    beginScenePreview(button.dataset.scenePreview),
+  );
+}
 gameOverRestart.addEventListener("click", () => restartFromCheckpoint());
 adminSkipPm11Button.addEventListener("click", () => {
   if (!isAdminMode || gameFlowPhase !== "standby") {
