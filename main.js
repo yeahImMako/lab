@@ -37,6 +37,7 @@ const GAME_CONFIG = {
   },
   gas: {
     soundUrl: "./assets/sound/gas/spinopel-gas-flow-411772.mp3",
+    soundDurationSeconds: 3,
     maxHazeOpacity: 0.5,
     buildupSeconds: 2,
     clearingSeconds: 10,
@@ -66,8 +67,10 @@ const GAME_CONFIG = {
   },
   gate: {
     soundUrl: "./assets/sound/door/freesound_community-electric-door-32317.mp3",
+    openingSoundUrl: "./assets/sound/door/audiopapkin-squeak-metal-ps-003-389397.mp3",
     travelDistance: 6.65,
     speed: 2.5,
+    closingSoundFadeSeconds: 0.5,
   },
   uvLight: {
     soundUrl: "./assets/sound/violet/freesound_community-microwave-19777.mp3",
@@ -120,7 +123,18 @@ const GAME_CONFIG = {
     shyGuy: {
       attack: 100,
       gasDecreasePerGameSecond: 7,
-      soundUrl: "./assets/sound/shy boy/shyboyscary.mp3",
+      soundUrl: "./assets/sound/shy boy/shyboyscary3.mp3",
+      laughSegments: [
+        [1.48, 2.45],
+        [4.38, 6.3],
+        [8.6, 9.32],
+        [11.2, 12.5],
+        [13.48, 14.28],
+        [16.42, 17.15],
+        [19.76, 20.65],
+        [21.98, 23.1],
+        [23.94, 25.32],
+      ],
     },
   },
 };
@@ -131,6 +145,7 @@ const GAME_FLOW_CONFIG = {
   dayEndDelaySeconds: 10,
   dayTitleSeconds: 2,
   transitionSeconds: 0.6,
+  timeMultiplier: 2,
   adminTimeMultiplier: 10,
 };
 
@@ -396,11 +411,11 @@ const pointer = new THREE.Vector2();
 const sirenAudio = new Audio(GAME_CONFIG.siren.audioUrl);
 sirenAudio.preload = "auto";
 sirenAudio.loop = true;
-const gasAudio = new Audio(GAME_CONFIG.gas.soundUrl);
-gasAudio.loop = true;
 const doorAudio = new Audio(GAME_CONFIG.gate.soundUrl);
 doorAudio.loop = true;
-let doorSoundActive = false;
+const doorOpeningAudio = new Audio(GAME_CONFIG.gate.openingSoundUrl);
+doorOpeningAudio.loop = true;
+let activeDoorAudio;
 const violetAudio = new Audio(GAME_CONFIG.uvLight.soundUrl);
 violetAudio.loop = true;
 const radioAudio = new Audio(GAME_CONFIG.radioSoundUrl);
@@ -410,11 +425,9 @@ const mainWarningAudio = new Audio(GAME_CONFIG.triggers.frontMonster.soundUrl);
 const crawlerWarningAudios = GAME_CONFIG.triggers.crawler.soundUrls.map(
   (url) => new Audio(url),
 );
-const shyGuyWarningAudio = new Audio(GAME_CONFIG.triggers.shyGuy.soundUrl);
 const monsterWarningAudios = [
   mainWarningAudio,
   ...crawlerWarningAudios,
-  shyGuyWarningAudio,
 ];
 const ambientAudio = new Audio(GAME_CONFIG.ambient.soundUrl);
 ambientAudio.preload = "auto";
@@ -423,8 +436,14 @@ ambientAudio.volume = 0.45;
 const individualAmbientAudios = new Map();
 let individualAmbientRequestPending = false;
 let individualAmbientGeneration = 0;
-let switchAudioContext;
+let soundAudioContext;
 let switchAudioBuffer;
+let gasAudioBuffer;
+let gasAudioSource;
+let gasAudioGeneration = 0;
+let shyGuyAudioBufferPromise;
+let shyGuyAudioSource;
+let shyGuyAudioGeneration = 0;
 let gameObjects;
 let activeCamera;
 let baseCameraQuaternion;
@@ -1006,13 +1025,13 @@ function initializeGasEffect(yellowSwitch) {
 function setGasEnabled(enabled) {
   if (gasEnabled !== enabled) {
     if (enabled) {
-      playEffectSound(gasAudio);
+      void playGasSound();
       yellowDefenseActivatedAt = gameElapsedSeconds;
       console.info(
         `[Defense] Yellow activated; preparation started at ${gameElapsedSeconds.toFixed(2)}.`,
       );
     } else {
-      stopEffectSound(gasAudio);
+      stopGasSound();
       yellowDefenseActivatedAt = null;
       console.info("[Defense] Yellow deactivated; preparation reset.");
     }
@@ -1422,9 +1441,9 @@ function resetStageSystems() {
   gameElapsedSeconds = 0;
   stopIndividualAmbientSounds();
   monsterWarningAudios.forEach(stopEffectSound);
-  stopEffectSound(gasAudio);
-  stopEffectSound(doorAudio);
-  doorSoundActive = false;
+  stopShyGuyWarningSound();
+  stopGasSound();
+  stopDoorSound();
   stopEffectSound(violetAudio);
   stopEffectSound(radioAudio);
   setGreenSwitchPressed(false);
@@ -1501,14 +1520,17 @@ function startGame(adminMode, enteredName, staffId) {
   startAmbientSound();
   void ensureSwitchAudioLoaded()
     .then(() => {
-      if (switchAudioContext?.state === "suspended") {
-        return switchAudioContext.resume();
+      if (soundAudioContext?.state === "suspended") {
+        return soundAudioContext.resume();
       }
       return undefined;
     })
     .catch((error) => {
       console.error("[Game] Could not preload switch sound.", error);
     });
+  void loadShyGuyWarningAudio().catch((error) => {
+    console.error("[Game] Could not preload Shy Boy sound.", error);
+  });
   isAdminMode = adminMode;
   dayNumber = 1;
   dayCheckpoint = undefined;
@@ -1638,6 +1660,7 @@ function completeCurrentWork() {
   turnDirection = 0;
   stopRedSiren();
   monsterWarningAudios.forEach(stopEffectSound);
+  stopShyGuyWarningSound();
   computerUI.updateStatus();
   return true;
 }
@@ -1669,12 +1692,12 @@ function beginNarrativeEnding(kind) {
   stopAmbientSound();
   stopIndividualAmbientSounds();
   monsterWarningAudios.forEach(stopEffectSound);
+  stopShyGuyWarningSound();
   stopRedSiren();
-  stopEffectSound(gasAudio);
+  stopGasSound();
   stopEffectSound(violetAudio);
-  stopEffectSound(doorAudio);
+  stopDoorSound();
   stopEffectSound(radioAudio);
-  doorSoundActive = false;
   updateDialogueTestState();
   return true;
 }
@@ -1721,7 +1744,7 @@ function updateGameFlow(deltaSeconds) {
   if (gameFlowPhase === "playing") {
     const previousGameTime = gameElapsedSeconds;
     const activeDeltaSeconds = Math.min(
-      deltaSeconds *
+      deltaSeconds * GAME_FLOW_CONFIG.timeMultiplier *
         (isAdminMode ? GAME_FLOW_CONFIG.adminTimeMultiplier : 1),
       GAME_FLOW_CONFIG.ticksPerDay - gameElapsedSeconds,
     );
@@ -1870,16 +1893,24 @@ function updateGate(deltaSeconds) {
   const difference = gateTargetPosition.clone().sub(gate.position);
   const distance = difference.length();
   const step = GAME_CONFIG.gate.speed * deltaSeconds;
-  if (distance > 0 && step > 0 && !doorSoundActive) {
-    doorSoundActive = true;
-    playEffectSound(doorAudio);
+  if (distance > 0 && step > 0) {
+    const audio = gateIsClosed ? doorAudio : doorOpeningAudio;
+    if (activeDoorAudio !== audio) {
+      stopDoorSound();
+      activeDoorAudio = audio;
+      playEffectSound(audio);
+    }
+    if (gateIsClosed) {
+      const timeMultiplier = gameFlowPhase === "playing"
+        ? GAME_FLOW_CONFIG.timeMultiplier * (isAdminMode ? GAME_FLOW_CONFIG.adminTimeMultiplier : 1)
+        : 1;
+      const fadeDistance = GAME_CONFIG.gate.speed * timeMultiplier * GAME_CONFIG.gate.closingSoundFadeSeconds;
+      doorAudio.volume = Math.min(1, Math.max(0, distance - step) / fadeDistance);
+    }
   }
   if (distance <= step) {
     gate.position.copy(gateTargetPosition);
-    if (doorSoundActive) {
-      stopEffectSound(doorAudio);
-      doorSoundActive = false;
-    }
+    stopDoorSound();
   } else {
     gate.position.addScaledVector(difference, step / distance);
   }
@@ -1904,6 +1935,14 @@ function playEffectSound(audio) {
 function stopEffectSound(audio) {
   audio.pause();
   audio.currentTime = 0;
+}
+
+function stopDoorSound() {
+  if (activeDoorAudio) {
+    stopEffectSound(activeDoorAudio);
+    activeDoorAudio.volume = 1;
+    activeDoorAudio = undefined;
+  }
 }
 
 function clampTrigger(value) {
@@ -2071,20 +2110,76 @@ function processIndividualAmbientTick(gameSecond) {
   }
 }
 
-async function ensureSwitchAudioLoaded() {
-  if (!switchAudioContext) {
+function getSoundAudioContext() {
+  if (!soundAudioContext) {
     const AudioContextClass =
       window.AudioContext || window.webkitAudioContext;
     if (AudioContextClass) {
-      switchAudioContext = new AudioContextClass();
+      soundAudioContext = new AudioContextClass();
     }
   }
-  if (switchAudioContext && !switchAudioBuffer) {
+  return soundAudioContext;
+}
+
+async function playGasSound() {
+  const generation = ++gasAudioGeneration;
+  try {
+    const context = getSoundAudioContext();
+    if (!context) {
+      throw new Error("Web Audio is not available.");
+    }
+    if (context.state === "suspended") {
+      await context.resume();
+    }
+    if (!gasAudioBuffer) {
+      const response = await fetch(GAME_CONFIG.gas.soundUrl);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      gasAudioBuffer = await context.decodeAudioData(await response.arrayBuffer());
+    }
+    if (generation !== gasAudioGeneration) {
+      return;
+    }
+    const source = context.createBufferSource();
+    const gain = context.createGain();
+    const startTime = context.currentTime;
+    const duration = GAME_CONFIG.gas.soundDurationSeconds;
+    source.buffer = gasAudioBuffer;
+    source.connect(gain);
+    gain.connect(context.destination);
+    gain.gain.setValueAtTime(1, startTime);
+    gain.gain.linearRampToValueAtTime(0, startTime + duration);
+    source.addEventListener("ended", () => {
+      if (gasAudioSource === source) {
+        gasAudioSource = undefined;
+      }
+      source.disconnect();
+      gain.disconnect();
+    });
+    source.start(startTime, 0, duration);
+    gasAudioSource = source;
+  } catch (error) {
+    console.error(`[Game] Could not play gas sound: ${GAME_CONFIG.gas.soundUrl}`, error);
+  }
+}
+
+function stopGasSound() {
+  gasAudioGeneration += 1;
+  if (gasAudioSource) {
+    gasAudioSource.stop();
+    gasAudioSource = undefined;
+  }
+}
+
+async function ensureSwitchAudioLoaded() {
+  const context = getSoundAudioContext();
+  if (context && !switchAudioBuffer) {
     const response = await fetch(GAME_CONFIG.switch.soundUrl);
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
-    switchAudioBuffer = await switchAudioContext.decodeAudioData(
+    switchAudioBuffer = await context.decodeAudioData(
       await response.arrayBuffer(),
     );
   }
@@ -2093,16 +2188,16 @@ async function ensureSwitchAudioLoaded() {
 async function playSwitchSound() {
   try {
     await ensureSwitchAudioLoaded();
-    if (switchAudioContext && switchAudioBuffer) {
-      if (switchAudioContext.state === "suspended") {
-        await switchAudioContext.resume();
+    if (soundAudioContext && switchAudioBuffer) {
+      if (soundAudioContext.state === "suspended") {
+        await soundAudioContext.resume();
       }
-      const source = switchAudioContext.createBufferSource();
-      const gain = switchAudioContext.createGain();
+      const source = soundAudioContext.createBufferSource();
+      const gain = soundAudioContext.createGain();
       gain.gain.value = 2.5;
       source.buffer = switchAudioBuffer;
       source.connect(gain);
-      gain.connect(switchAudioContext.destination);
+      gain.connect(soundAudioContext.destination);
       source.start(0);
       source.addEventListener("ended", () => {
         source.disconnect();
@@ -2159,8 +2254,80 @@ function shyGuyLaughEvent(threshold, volume) {
       getLiveDialogueContext(),
     );
   }
-  shyGuyWarningAudio.volume = volume;
-  playEffectSound(shyGuyWarningAudio);
+  void playShyGuyWarningSound(volume);
+}
+
+function loadShyGuyWarningAudio() {
+  const context = getSoundAudioContext();
+  if (!context) {
+    return Promise.reject(new Error("Web Audio is not available."));
+  }
+  if (!shyGuyAudioBufferPromise) {
+    shyGuyAudioBufferPromise = fetch(GAME_CONFIG.triggers.shyGuy.soundUrl)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        return response.arrayBuffer();
+      })
+      .then((data) => context.decodeAudioData(data))
+      .catch((error) => {
+        shyGuyAudioBufferPromise = undefined;
+        throw error;
+      });
+  }
+  return shyGuyAudioBufferPromise;
+}
+
+function stopShyGuyWarningSound() {
+  shyGuyAudioGeneration += 1;
+  if (shyGuyAudioSource) {
+    shyGuyAudioSource.stop();
+    shyGuyAudioSource = undefined;
+  }
+}
+
+async function playShyGuyWarningSound(volume) {
+  stopShyGuyWarningSound();
+  const generation = shyGuyAudioGeneration;
+  try {
+    const buffer = await loadShyGuyWarningAudio();
+    const context = getSoundAudioContext();
+    if (context.state === "suspended") {
+      await context.resume();
+    }
+    if (generation !== shyGuyAudioGeneration) {
+      return;
+    }
+    const segments = GAME_CONFIG.triggers.shyGuy.laughSegments;
+    const [start, end] = segments[Math.floor(Math.random() * segments.length)];
+    if (end > buffer.duration) {
+      throw new Error(`Laugh segment ends after audio duration: ${end}s.`);
+    }
+    const source = context.createBufferSource();
+    const gain = context.createGain();
+    const startTime = context.currentTime;
+    const duration = end - start;
+    const fade = Math.min(0.02, duration / 2);
+    source.buffer = buffer;
+    source.connect(gain);
+    gain.connect(context.destination);
+    gain.gain.setValueAtTime(0, startTime);
+    gain.gain.linearRampToValueAtTime(volume, startTime + fade);
+    gain.gain.setValueAtTime(volume, startTime + duration - fade);
+    gain.gain.linearRampToValueAtTime(0, startTime + duration);
+    source.addEventListener("ended", () => {
+      if (shyGuyAudioSource === source) {
+        shyGuyAudioSource = undefined;
+      }
+      source.disconnect();
+      gain.disconnect();
+    });
+    source.start(startTime, start, duration);
+    shyGuyAudioSource = source;
+  } catch (error) {
+    console.error("[Game] Could not play Shy Boy sound.", error);
+  }
 }
 
 function getCrawlerAttackDestination(runtime, targetRotation) {
@@ -2271,12 +2438,12 @@ function startDeathSequence(monster) {
   stopAmbientSound();
   stopIndividualAmbientSounds();
   monsterWarningAudios.forEach(stopEffectSound);
+  stopShyGuyWarningSound();
   stopRedSiren();
-  stopEffectSound(gasAudio);
+  stopGasSound();
   stopEffectSound(violetAudio);
-  stopEffectSound(doorAudio);
+  stopDoorSound();
   stopEffectSound(radioAudio);
-  doorSoundActive = false;
   const finishAudio = () => {
     if (deathSequence?.generation === generation) {
       deathSequence.soundFinished = true;

@@ -50,8 +50,8 @@
         { "speaker": "elly", "text": "네, 저도 잘 부탁드려요!" }
       ],
       "choices": [],
-      "end": true,
-      "event": "prework.dialogue_complete"
+      "end": false,
+      "nextDialogueId": "day1.prework.closing"
     },
     {
       "id": "day1.prework.choice-b",
@@ -62,8 +62,8 @@
         { "speaker": "elly", "text": "그럴 수 있죠. 처음인데요, 뭐. 너무 부담 갖지 마세요." }
       ],
       "choices": [],
-      "end": true,
-      "event": "prework.dialogue_complete"
+      "end": false,
+      "nextDialogueId": "day1.prework.closing"
     },
     {
       "id": "day1.prework.choice-c",
@@ -72,6 +72,18 @@
       "time": "PM11",
       "lines": [
         { "speaker": "elly", "text": "좋아요. 그럼 바로 시작할까요?" }
+      ],
+      "choices": [],
+      "end": false,
+      "nextDialogueId": "day1.prework.closing"
+    },
+    {
+      "id": "day1.prework.closing",
+      "type": "prework",
+      "day": 1,
+      "time": "PM11",
+      "lines": [
+        { "speaker": "elly", "text": "컴퓨터에 있는 근무 시작 버튼을 누르면 출근 기록이 반영될 거예요. 아참! 지침 폴더도 있는데 까먹으셨을 때 보시면 좋을 거예요" }
       ],
       "choices": [],
       "end": true,
