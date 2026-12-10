@@ -68,6 +68,7 @@ const GAME_CONFIG = {
   gate: {
     soundUrl: "./assets/sound/door/freesound_community-electric-door-32317.mp3",
     openingSoundUrl: "./assets/sound/door/audiopapkin-squeak-metal-ps-003-389397.mp3",
+    soundVolume: 0.7,
     travelDistance: 6.65,
     speed: 1.25,
     closingSoundFadeSeconds: 0.5,
@@ -75,8 +76,8 @@ const GAME_CONFIG = {
   uvLight: {
     soundUrl: "./assets/sound/violet/freesound_community-microwave-19777.mp3",
     color: 0x6654e8,
-    emissiveIntensity: 4,
-    pointIntensity: 100,
+    emissiveIntensity: 2,
+    pointIntensity: 50,
     pointDistance: 32,
     decay: 1.7,
   },
@@ -418,12 +419,14 @@ sirenAudio.preload = "auto";
 sirenAudio.loop = true;
 const doorAudio = new Audio(GAME_CONFIG.gate.soundUrl);
 doorAudio.loop = true;
+doorAudio.volume = GAME_CONFIG.gate.soundVolume;
 const doorOpeningAudio = new Audio(GAME_CONFIG.gate.openingSoundUrl);
 doorOpeningAudio.loop = true;
+doorOpeningAudio.volume = GAME_CONFIG.gate.soundVolume;
 let activeDoorAudio;
 const violetAudio = new Audio(GAME_CONFIG.uvLight.soundUrl);
 violetAudio.loop = true;
-violetAudio.volume = 0.6;
+violetAudio.volume = 0.36;
 const radioAudio = new Audio(GAME_CONFIG.radioSoundUrl);
 const switchAudio = new Audio(GAME_CONFIG.switch.soundUrl);
 switchAudio.preload = "auto";
@@ -1914,7 +1917,9 @@ function updateGate(deltaSeconds) {
         ? GAME_FLOW_CONFIG.timeMultiplier * (isAdminMode ? GAME_FLOW_CONFIG.adminTimeMultiplier : 1)
         : 1;
       const fadeDistance = GAME_CONFIG.gate.speed * timeMultiplier * GAME_CONFIG.gate.closingSoundFadeSeconds;
-      doorAudio.volume = Math.min(1, Math.max(0, distance - step) / fadeDistance);
+      doorAudio.volume =
+        GAME_CONFIG.gate.soundVolume *
+        Math.min(1, Math.max(0, distance - step) / fadeDistance);
     }
   }
   if (distance <= step) {
@@ -1949,7 +1954,7 @@ function stopEffectSound(audio) {
 function stopDoorSound() {
   if (activeDoorAudio) {
     stopEffectSound(activeDoorAudio);
-    activeDoorAudio.volume = 1;
+    activeDoorAudio.volume = GAME_CONFIG.gate.soundVolume;
     activeDoorAudio = undefined;
   }
 }
