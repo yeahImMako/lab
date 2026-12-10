@@ -70,8 +70,9 @@ function isValidConditions(conditions) {
   );
 }
 
-function resolveText(value, context) {
-  return String(value).replace(/\{([a-zA-Z][a-zA-Z0-9_]*)\}/g, (token, key) =>
+function resolveText(value, context, formatText) {
+  const text = formatText ? formatText(String(value)) : String(value);
+  return text.replace(/\{([a-zA-Z][a-zA-Z0-9_]*)\}/g, (token, key) =>
     Object.prototype.hasOwnProperty.call(context, key)
       ? String(context[key])
       : token,
@@ -1181,7 +1182,7 @@ export class DialogueSystem {
                 break;
               }
             }
-            const text = resolveText(line.text, this.handlers.getContext());
+            const text = resolveText(line.text, this.handlers.getContext(), this.handlers.formatText);
             this.handlers.renderMessage(text, line.speaker);
             job.started = true;
             job.nextLineIndex = index + 1;
@@ -1399,7 +1400,7 @@ export class DialogueSystem {
         .filter((choice) => !this.hintDialogueActive || choice.hintDialogue)
         .map(({ id, text, kind }) => ({
           id,
-          text: resolveText(text, this.handlers.getContext()),
+          text: resolveText(text, this.handlers.getContext(), this.handlers.formatText),
           kind,
         })),
     );
@@ -1449,7 +1450,7 @@ export class DialogueSystem {
 
   _appendPlayerMessage(text) {
     this.handlers.renderMessage(
-      resolveText(text, this.handlers.getContext()),
+      resolveText(text, this.handlers.getContext(), this.handlers.formatText),
       "player",
     );
   }

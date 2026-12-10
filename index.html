@@ -136,6 +136,19 @@
               <p>근무자 성명을 입력하십시오.</p>
               <label for="player-name-input">성명</label>
               <input id="player-name-input" type="text" maxlength="20" autocomplete="nickname" placeholder="이름을 입력하십시오." required />
+              <fieldset class="registration-staff">
+                <legend>담당자 선택</legend>
+                <div class="registration-staff-options">
+                  <label class="registration-staff-option">
+                    <input type="radio" name="staff" value="elly" checked />
+                    <span><img src="./assets/profile.png" alt="" />엘리 대리</span>
+                  </label>
+                  <label class="registration-staff-option">
+                    <input type="radio" name="staff" value="yujin" />
+                    <span><img src="./assets/profile2.png" alt="" />최유진 주임</span>
+                  </label>
+                </div>
+              </fieldset>
               <div class="registration-details">
                 <p>근무 구분: 외부 파견 인력</p>
                 <p>근무 기간: 5일</p>
@@ -219,7 +232,7 @@
           <button id="dialogue-dev-reset-private" type="button">사적 대화 횟수 초기화</button>
           <button id="dialogue-dev-reset-discoveries" type="button">발견·보고 기록 초기화</button>
           <button id="dialogue-dev-reset-password-failures" type="button">패스워드 실패 횟수 초기화</button>
-          <label class="dialogue-dev-toggle"><input id="dialogue-dev-password-unlocked" type="checkbox" /> 엘리 폴더 인증 상태</label>
+          <label class="dialogue-dev-toggle"><input id="dialogue-dev-password-unlocked" type="checkbox" /> <span id="dialogue-dev-staff-folder">엘리 폴더 인증 상태</span></label>
           <button id="dialogue-dev-force-day4-story" type="button">Day 4 특별 대화 강제 실행</button>
           <button id="dialogue-dev-day4-briefing" type="button">Day 4 출근 대화 실행</button>
           <label class="dialogue-dev-toggle"><input id="dialogue-dev-fact" type="checkbox" /> 사실확인</label>

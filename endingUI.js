@@ -1,6 +1,6 @@
 import { DialogueSystem } from "./dialogue/dialogueSystem.js";
 
-export function createNarrativeEnding(sourceDialogue, onComplete) {
+export function createNarrativeEnding(sourceDialogue, onComplete, formatText) {
   const overlay = document.querySelector("#narrative-ending");
   const chat = document.querySelector("#ending-chat");
   const messages = document.querySelector("#ending-messages");
@@ -26,6 +26,7 @@ export function createNarrativeEnding(sourceDialogue, onComplete) {
 
   const runner = new DialogueSystem({
     getContext: () => ({}),
+    formatText,
     renderMessage: appendMessage,
     renderChoices: () => {},
     setTyping: (visible) => {

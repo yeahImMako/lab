@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DialogueSystem } from "./dialogue/dialogueSystem.js";
 import { createComputerUI } from "./computerUI.js";
+import { workOrder } from "./computerDocuments.js";
 import { createMonsterMotion } from "./monsterMotion.js";
 import { createNarrativeEnding } from "./endingUI.js";
 import {
@@ -179,6 +180,7 @@ const playerNameInput = document.querySelector("#player-name-input");
 const adminStartButton = document.querySelector("#admin-start-button");
 const registrationOverlay = document.querySelector("#registration-overlay");
 const registrationForm = document.querySelector("#registration-form");
+const staffOptions = Array.from(registrationForm.querySelectorAll('input[name="staff"]'));
 const registrationCancel = document.querySelector("#registration-cancel");
 const registrationSubmit = document.querySelector("#registration-submit");
 const registrationError = document.querySelector("#registration-error");
@@ -237,6 +239,21 @@ const isDialogueDevMode =
 let radioMessagesRead = true;
 let isEllieTyping = false;
 let playerName = "";
+const staffMembers = {
+  elly: {
+    name: "엘리 대리",
+    image: "./assets/profile.png",
+    recipient: workOrder.recipient,
+    signature: workOrder.signature,
+  },
+  yujin: {
+    name: "최유진 주임",
+    image: "./assets/profile2.png",
+    recipient: "수명자: 관리부 주임 최유진",
+    signature: "명령 확인 : 최유진",
+  },
+};
+let selectedStaff = staffMembers.elly;
 let testPlayerName = "테스트";
 let testAffection = DIALOGUE_CONFIG.affection.initial;
 let testDay = 1;
@@ -247,6 +264,34 @@ let disableBatteryDrainForTesting = false;
 let dialogueDataReady = false;
 let dialogueSystem;
 let testDialogueSystem;
+
+function formatStaffText(text) {
+  if (selectedStaff === staffMembers.elly) {
+    return text;
+  }
+  return text.replaceAll("엘리 대리예요", "최유진 주임이에요").replaceAll("대리님", "주임님");
+}
+
+function updateStaffDisplay() {
+  const { name, image } = selectedStaff;
+  const sender = `${name}님`;
+  for (const element of document.querySelectorAll(".radio-sender")) {
+    element.textContent = sender;
+  }
+  for (const element of document.querySelectorAll("#radio-panel .radio-profile, #radio-profile-preview img, #ending-chat .radio-profile")) {
+    element.src = image;
+  }
+  radioPanel.setAttribute("aria-label", `${sender}의 통신 메시지`);
+  radioProfileButton.setAttribute("aria-label", `${sender} 프로필 사진 확대`);
+  radioProfilePreview.setAttribute("aria-label", `${sender} 프로필 사진 확대 보기`);
+  radioProfilePreview.querySelector("img").alt = `${sender} 프로필 사진`;
+  document.querySelector("#ending-chat").setAttribute("aria-label", `${name} 엔딩 대화`);
+  for (const element of [radioTyping, document.querySelector("#ending-typing"), dialogueDevTyping]) {
+    element.textContent = `${sender}이 작성 중입니다...`;
+  }
+  document.querySelector('[data-computer-action="elly"] span').textContent = name;
+  document.querySelector("#dialogue-dev-staff-folder").textContent = `${name} 폴더 인증 상태`;
+}
 
 function scrollRadioMessagesToBottom() {
   const scrollToBottom = () => {
@@ -587,9 +632,9 @@ function updateGameStartAvailability() {
     dialogueDataReady &&
     !titleInitializationError
   ) {
-    const { adminMode, name } = pendingTitleStart;
+    const { adminMode, name, staffId } = pendingTitleStart;
     pendingTitleStart = null;
-    startGame(adminMode, name);
+    startGame(adminMode, name, staffId);
   }
 }
 
@@ -639,6 +684,7 @@ function submitFolderPassword(password) {
 
 const dialogueHandlers = {
   getContext: getLiveDialogueContext,
+  formatText: formatStaffText,
   renderMessage: appendRadioMessage,
   renderChoices: renderRadioChoices,
   setTyping(typing) {
@@ -667,6 +713,9 @@ const computerUI = createComputerUI({
     passwordFailures: folderSecurity.failuresToday,
     passwordHintRevealed: folderSecurity.hintRevealed,
     folderUnlocked: folderSecurity.unlocked,
+    staffName: selectedStaff.name,
+    staffRecipient: selectedStaff.recipient,
+    staffSignature: selectedStaff.signature,
   }),
   startWork,
   finishWork,
@@ -689,10 +738,11 @@ const computerUI = createComputerUI({
 const narrativeEnding = createNarrativeEnding(dialogueSystem, () => {
   gameFlowPhase = "ending-complete";
   updateDialogueTestState();
-});
+}, formatStaffText);
 if (isDialogueDevMode) {
   testDialogueSystem = new DialogueSystem({
     getContext: getTestDialogueContext,
+    formatText: formatStaffText,
     renderMessage: renderDialogueTestMessage,
     renderChoices: renderDialogueTestChoices,
     setTyping(typing) {
@@ -1436,7 +1486,7 @@ function enterWorkStartPhase() {
   dialogueSystem.resumePending();
 }
 
-function startGame(adminMode, enteredName) {
+function startGame(adminMode, enteredName, staffId) {
   if (!gameReady || !dialogueDataReady || gameFlowPhase !== "menu") {
     return;
   }
@@ -1446,6 +1496,8 @@ function startGame(adminMode, enteredName) {
     return;
   }
   playerName = enteredName;
+  selectedStaff = staffMembers[staffId];
+  updateStaffDisplay();
   startAmbientSound();
   void ensureSwitchAudioLoaded()
     .then(() => {
@@ -2754,12 +2806,12 @@ function closeRegistration() {
   startButton.focus();
 }
 
-function beginTitleStart(adminMode, name) {
+function beginTitleStart(adminMode, name, staffId) {
   if (gameFlowPhase !== "menu" || pendingTitleStart || titleInitializationError) {
     return;
   }
   playEffectSound(switchAudio);
-  pendingTitleStart = { adminMode, name, fadeReady: false };
+  pendingTitleStart = { adminMode, name, staffId, fadeReady: false };
   startScreen.classList.add("is-loading");
   titleLoadingStatus.textContent = "시스템 초기화 중...";
   titleLoadingStatus.hidden = gameReady && dialogueDataReady;
@@ -2772,7 +2824,7 @@ function beginTitleStart(adminMode, name) {
 }
 
 startButton.addEventListener("click", openRegistration);
-adminStartButton.addEventListener("click", () => beginTitleStart(true, "관리자"));
+adminStartButton.addEventListener("click", () => beginTitleStart(true, "관리자", "elly"));
 registrationCancel.addEventListener("click", () => {
   playEffectSound(switchAudio);
   closeRegistration();
@@ -2792,7 +2844,14 @@ registrationForm.addEventListener("submit", (event) => {
       !playerNameInput.value.trim()) {
     return;
   }
-  beginTitleStart(false, playerNameInput.value.trim());
+  const selectedOption = staffOptions.find((option) => option.checked);
+  if (!selectedOption || !Object.hasOwn(staffMembers, selectedOption.value)) {
+    console.error("[Game] Invalid staff selection.");
+    registrationError.textContent = "담당자를 선택해 주세요.";
+    registrationError.hidden = false;
+    return;
+  }
+  beginTitleStart(false, playerNameInput.value.trim(), selectedOption.value);
 });
 startScreen.addEventListener("keydown", (event) => {
   if (event.key === "Enter" &&
@@ -2815,7 +2874,8 @@ startScreen.addEventListener("keydown", (event) => {
   }
   const focusable = registrationOverlay.hidden
     ? [startButton, adminStartButton]
-    : [playerNameInput, registrationCancel, registrationSubmit].filter((element) => !element.disabled);
+    : [playerNameInput, staffOptions.find((option) => option.checked), registrationCancel, registrationSubmit]
+        .filter((element) => element && !element.disabled);
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
   if (event.shiftKey && document.activeElement === first) {

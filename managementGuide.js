@@ -7,6 +7,7 @@ export const managementGuide = {
       title: "업무 개요",
       paragraphs: [
         { text: "담당 근무자는 지정된 통제실에서 관리 개체의 접근 여부를 지속적으로 감시하고, 각 개체에 적합한 대응 장치를 운용하여 통제 상태를 유지할 것." },
+        { text: "근무 시간은 AM 00시부터 AM 06시까지임." },
       ],
     },
     {

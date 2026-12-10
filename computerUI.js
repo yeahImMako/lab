@@ -203,7 +203,7 @@ export function createComputerUI({ getState, startWork, finishWork, submitPasswo
       heading.className = "computer-ui__order-title";
       heading.textContent = documentData.heading;
       const recipient = document.createElement("p");
-      recipient.textContent = documentData.recipient;
+      recipient.textContent = getState().staffRecipient;
       guideContent.replaceChildren(classification, heading, recipient);
       for (const paragraph of documentData.paragraphs) {
         const element = document.createElement("p");
@@ -213,7 +213,7 @@ export function createComputerUI({ getState, startWork, finishWork, submitPasswo
       }
       const signature = document.createElement("p");
       signature.className = "computer-ui__order-signature";
-      signature.textContent = documentData.signature;
+      signature.textContent = getState().staffSignature;
       guideContent.append(signature);
     }
     guideContent.scrollTop = 0;
@@ -232,7 +232,7 @@ export function createComputerUI({ getState, startWork, finishWork, submitPasswo
 
   function showLockout() {
     showDialog(
-      "보안 인증 — 엘리 대리",
+      `보안 인증 — ${getState().staffName}`,
       "인증 실패 횟수 초과.\n금일 접근 권한이 차단되었습니다.",
       undefined,
       true,
@@ -248,7 +248,7 @@ export function createComputerUI({ getState, startWork, finishWork, submitPasswo
   }
 
   function showPasswordDialog() {
-    showDialog("보안 인증 — 엘리 대리", "등록된 패스워드를 입력하십시오.", () => {});
+    showDialog(`보안 인증 — ${getState().staffName}`, "등록된 패스워드를 입력하십시오.", () => {});
     passwordDialog = true;
     passwordForm.hidden = false;
     passwordInput.value = "";
