@@ -656,8 +656,22 @@ body {
 }
 
 #admin-start-button {
-  background: #111c19;
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+  z-index: 1;
+  width: auto;
+  min-height: 0;
+  gap: 8px;
+  padding: 6px 9px;
+  border-color: rgb(213 217 205 / 35%);
+  background: rgb(17 28 25 / 82%);
   color: #b6b9aa;
+  font-size: 11px;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
 }
 
 #start-button:hover {
@@ -665,7 +679,17 @@ body {
 }
 
 #admin-start-button:hover {
-  background: #252e26;
+  border-color: #455b4c;
+  background: #111c19;
+  color: #b6b9aa;
+}
+
+#admin-start-button:focus-visible {
+  border-color: #b6b9aa;
+  background: #111c19;
+  color: #b6b9aa;
+  outline: 2px solid #d5d9cd;
+  outline-offset: 3px;
 }
 
 .title-error {
@@ -1135,6 +1159,61 @@ body {
   margin: 0;
   text-align: right;
   overflow-wrap: anywhere;
+}
+
+.admin-monster-guide {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgb(255 255 255 / 16%);
+}
+
+.admin-monster-guide h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.admin-monster-guide h3 span {
+  color: #a9c5ff;
+  font-size: 11px;
+}
+
+.admin-monster-guide > p {
+  margin: 6px 0 8px;
+  color: rgb(255 255 255 / 65%);
+  line-height: 1.5;
+}
+
+.admin-monster-guide ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-monster-guide li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 3px 8px;
+  padding: 7px;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 5%);
+}
+
+.admin-monster-guide li > span {
+  color: #a9c5ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-monster-guide li p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: rgb(255 255 255 / 68%);
+  line-height: 1.5;
 }
 
 .transition-overlay {

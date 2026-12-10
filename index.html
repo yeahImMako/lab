@@ -123,7 +123,7 @@
           <p class="start-subtitle">CONTROL STATION</p>
           <div class="start-actions">
             <button id="start-button" type="button"><span>신규 근무자 등록</span><span aria-hidden="true">→</span></button>
-            <button id="admin-start-button" type="button"><span>관리자 모드</span><span aria-hidden="true">→</span></button>
+            <button id="admin-start-button" type="button"><span>개발자 모드</span><span aria-hidden="true">→</span></button>
           </div>
           <p id="title-error" class="title-error" role="alert" hidden></p>
         </div>
@@ -166,9 +166,9 @@
         </div>
       </section>
       <div id="title-entry-fade" class="title-entry-fade" hidden></div>
-      <aside id="admin-panel" class="admin-panel" aria-label="관리자 모드 게임 수치" hidden>
+      <aside id="admin-panel" class="admin-panel" aria-label="개발자 모드 게임 수치" hidden>
         <header class="admin-header">
-          <h2>관리자 모드 <span>10x</span></h2>
+          <h2>개발자 모드 <span>10x</span></h2>
           <button id="admin-reset-button" type="button">게임 초기화</button>
         </header>
         <button id="admin-skip-pm11-button" type="button" disabled>PM11 스킵 · 근무 시작</button>
@@ -198,12 +198,29 @@
           <dt>트리거 1 · 정면 괴물</dt><dd id="admin-trigger-1">0 / 100</dd>
           <dt>트리거 2 · 크롤러</dt><dd id="admin-trigger-2">0 / 100</dd>
           <dt>트리거 3 · 샤이 가이</dt><dd id="admin-trigger-3">0 / 100</dd>
-          <dt>적용 확률 (1 / 2 / 3)</dt><dd id="admin-probability">9.70 / 4.85 / 4.85%</dd>
           <dt>격벽 / 자외선</dt><dd id="admin-power-state">열림 / 꺼짐</dd>
           <dt>가스 준비 / 방어</dt><dd id="admin-gas-state">0.0 / 5초 · 꺼짐</dd>
           <dt>크롤러 실제 / 목표</dt><dd id="admin-crawler-stage">0 / 0</dd>
           <dt>크롤러 보류</dt><dd id="admin-crawler-pending">접근 없음 · 공격 없음</dd>
         </dl>
+        <section class="admin-monster-guide" aria-labelledby="admin-monster-guide-title">
+          <h3 id="admin-monster-guide-title">괴물 메커니즘과 확률 <span>Day <span id="admin-monster-day">1</span></span></h3>
+          <p>매 게임 1초마다 표시된 확률로 트리거가 5 증가합니다. 아래 확률은 공격 자체가 아니라 트리거 증가 판정률입니다.</p>
+          <ul>
+            <li>
+              <strong>정면 괴물</strong><span id="admin-probability-main">6.79%</span>
+              <p>60에서 비명, 90에서 사이렌, 100에서 공격합니다. 격벽을 닫으면 공격을 막고 트리거가 0으로 초기화됩니다.</p>
+            </li>
+            <li>
+              <strong>크롤러</strong><span id="admin-probability-crawler">2.67%</span>
+              <p>20·40·60·80에서 접근 경고, 100에서 공격합니다. 가스가 꺼져 있고 배터리가 남은 상태로 자외선을 켜면 초당 5 감소합니다.</p>
+            </li>
+            <li>
+              <strong>샤이 가이</strong><span id="admin-probability-shy-guy">1.94%</span>
+              <p>20·40·60·80에서 웃음 경고, 100에서 공격합니다. 가스 방어를 켜고 5초 준비하면 초당 7 감소합니다.</p>
+            </li>
+          </ul>
+        </section>
       </aside>
       <aside id="dialogue-dev-panel" class="dialogue-dev-panel" aria-label="대화 개발자 테스트 패널" hidden>
         <header class="dialogue-dev-header">

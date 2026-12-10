@@ -69,7 +69,7 @@ const GAME_CONFIG = {
     soundUrl: "./assets/sound/door/freesound_community-electric-door-32317.mp3",
     openingSoundUrl: "./assets/sound/door/audiopapkin-squeak-metal-ps-003-389397.mp3",
     travelDistance: 6.65,
-    speed: 2.5,
+    speed: 1.25,
     closingSoundFadeSeconds: 0.5,
   },
   uvLight: {
@@ -96,9 +96,9 @@ const GAME_CONFIG = {
     increasePerSuccess: 5,
     dayBaseProbabilityPercent: [4.85, 7.28, 9.93, 12.46, 14.91],
     probabilityMultipliers: {
-      trigger1: 2,
-      trigger2: 1,
-      trigger3: 1,
+      trigger1: 1.4,
+      trigger2: 0.55,
+      trigger3: 0.4,
     },
     warningEvents: [
       { threshold: 20, volume: 0.5 },
@@ -212,7 +212,12 @@ const adminBatteryValue = document.querySelector("#admin-battery");
 const adminTrigger1Value = document.querySelector("#admin-trigger-1");
 const adminTrigger2Value = document.querySelector("#admin-trigger-2");
 const adminTrigger3Value = document.querySelector("#admin-trigger-3");
-const adminProbabilityValue = document.querySelector("#admin-probability");
+const adminMonsterGuideDayValue = document.querySelector("#admin-monster-day");
+const adminMonsterProbabilityValues = {
+  main: document.querySelector("#admin-probability-main"),
+  crawler: document.querySelector("#admin-probability-crawler"),
+  shyGuy: document.querySelector("#admin-probability-shy-guy"),
+};
 const adminPowerStateValue = document.querySelector("#admin-power-state");
 const adminGasStateValue = document.querySelector("#admin-gas-state");
 const adminCrawlerStageValue = document.querySelector("#admin-crawler-stage");
@@ -418,6 +423,7 @@ doorOpeningAudio.loop = true;
 let activeDoorAudio;
 const violetAudio = new Audio(GAME_CONFIG.uvLight.soundUrl);
 violetAudio.loop = true;
+violetAudio.volume = 0.6;
 const radioAudio = new Audio(GAME_CONFIG.radioSoundUrl);
 const switchAudio = new Audio(GAME_CONFIG.switch.soundUrl);
 switchAudio.preload = "auto";
@@ -1390,9 +1396,12 @@ function updateAdminPanel() {
     `${trigger2} / ${GAME_CONFIG.triggers.maximum}`;
   adminTrigger3Value.textContent =
     `${trigger3} / ${GAME_CONFIG.triggers.maximum}`;
-  adminProbabilityValue.textContent =
-    `${probabilities.trigger1.toFixed(2)} / ` +
-    `${probabilities.trigger2.toFixed(2)} / ` +
+  adminMonsterGuideDayValue.textContent = String(dayNumber);
+  adminMonsterProbabilityValues.main.textContent =
+    `${probabilities.trigger1.toFixed(2)}%`;
+  adminMonsterProbabilityValues.crawler.textContent =
+    `${probabilities.trigger2.toFixed(2)}%`;
+  adminMonsterProbabilityValues.shyGuy.textContent =
     `${probabilities.trigger3.toFixed(2)}%`;
   adminPowerStateValue.textContent =
     `${gateIsClosed ? "닫힘" : "열림"} / ${uvEnabled ? "켜짐" : "꺼짐"}`;
