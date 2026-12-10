@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "status": "authored",
+  "dialogues": [
+    {
+      "id": "day5.prework.greeting",
+      "type": "prework",
+      "day": 5,
+      "time": "PM11",
+      "priority": 2,
+      "lines": [
+        { "speaker": "elly", "text": "안녕하세요~ 드디어 마지막 날이네요!" },
+        { "speaker": "elly", "text": "시간이 생각보다 빨리 가지 않았어요?" }
+      ],
+      "choices": [
+        {
+          "id": "reply",
+          "text": "그러게요. 처음에는 막막했는데.",
+          "nextDialogueId": "day5.prework.facility"
+        }
+      ],
+      "end": false
+    },
+    {
+      "id": "day5.prework.facility",
+      "type": "prework",
+      "day": 5,
+      "time": "PM11",
+      "lines": [
+        { "speaker": "elly", "text": "처음부터 잘하실 것 같았어요 ㅎㅎ" },
+        { "speaker": "elly", "text": "시설 상태가 썩 좋지는 않아서 걱정했는데, 잘해주셔서 다행이에요." }
+      ],
+      "choices": [
+        {
+          "id": "reply",
+          "text": "오늘도 평소처럼 하면 될까요?",
+          "nextDialogueId": "day5.prework.finish"
+        }
+      ],
+      "end": false
+    },
+    {
+      "id": "day5.prework.finish",
+      "type": "prework",
+      "day": 5,
+      "time": "PM11",
+      "lines": [
+        { "speaker": "elly", "text": "네! 하시던 대로만 해주시면 돼요." },
+        { "speaker": "elly", "text": "저도 덕분에 한시름 놓았네요." },
+        { "speaker": "elly", "text": "마지막까지 잘 부탁드릴게요 :)" }
+      ],
+      "choices": [],
+      "end": true,
+      "event": "prework.dialogue_complete"
+    }
+  ]
+}

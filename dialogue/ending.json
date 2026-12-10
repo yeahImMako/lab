@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "authored",
+  "dialogues": [
+    {
+      "id": "ending.normal",
+      "type": "narrative",
+      "lines": [
+        { "speaker": "elly", "text": "마지막 근무까지 마치셨네요!" },
+        { "speaker": "elly", "text": "5일 동안 정말 고생 많으셨어요." },
+        { "speaker": "elly", "text": "덕분에 별문제 없이 마무리할 수 있었어요 ㅎㅎ" },
+        { "speaker": "elly", "text": "앞으로 하시는 일도 잘되셨으면 좋겠네요." },
+        { "speaker": "elly", "text": "그럼 수고하셨습니다~" }
+      ],
+      "choices": [],
+      "end": true
+    },
+    {
+      "id": "ending.hidden.last-day",
+      "type": "narrative",
+      "lines": [
+        { "speaker": "elly", "text": "안녕하세요. 오늘 근무는 안 나오시는 건가요?" },
+        { "speaker": "elly", "text": "사전에 말씀도 없이 이렇게 하시면 곤란해요." },
+        { "speaker": "elly", "text": "이제 하루밖에 안 남았는데, 저도 입장이 있잖아요." },
+        { "speaker": "elly", "text": "확인하시면 답변 부탁드릴게요." }
+      ],
+      "choices": [],
+      "end": true
+    },
+    {
+      "id": "ending.hidden.remaining",
+      "type": "narrative",
+      "lines": [
+        { "speaker": "elly", "text": "안녕하세요. 오늘 근무는 안 나오시는 건가요?" },
+        { "speaker": "elly", "text": "사전에 말씀도 없이 이렇게 하시면 곤란해요." },
+        { "speaker": "elly", "text": "아직 근무 일정이 남아 있는데, 저도 입장이 있잖아요." },
+        { "speaker": "elly", "text": "확인하시면 답변 부탁드릴게요." }
+      ],
+      "choices": [],
+      "end": true
+    }
+  ]
+}

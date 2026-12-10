@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "status": "awaiting-topics",
+  "entryPoint": {
+    "id": "private.start",
+    "choiceText": "뭐 하는지 묻는다(사담)",
+    "playerText": "대리님. 뭐 하고 계세요?",
+    "status": "ready"
+  },
+  "endConversationChoice": "대화를 마칠게요.",
+  "lowReplies": [
+    { "conditions": { "affectionMin": 0, "affectionMax": 19 }, "dialogueId": "private.low.01.1" },
+    { "conditions": { "affectionMin": 0, "affectionMax": 19 }, "dialogueId": "private.low.01.2" },
+    { "conditions": { "affectionMin": 0, "affectionMax": 19 }, "dialogueId": "private.low.01.no-response" },
+    { "conditions": { "affectionMin": 20, "affectionMax": 39 }, "dialogueId": "private.low.02.1" },
+    { "conditions": { "affectionMin": 20, "affectionMax": 39 }, "dialogueId": "private.low.02.2" },
+    { "conditions": { "affectionMin": 20, "affectionMax": 39 }, "dialogueId": "private.low.02.3" },
+    { "conditions": { "affectionMin": 40, "affectionMax": 60 }, "dialogueId": "private.low.03.1" },
+    { "conditions": { "affectionMin": 40, "affectionMax": 60 }, "dialogueId": "private.low.03.2" },
+    { "conditions": { "affectionMin": 40, "affectionMax": 60 }, "dialogueId": "private.low.03.3" },
+    { "conditions": { "affectionMin": 40, "affectionMax": 60 }, "dialogueId": "private.low.03.4" }
+  ],
+  "topics": [
+    {
+      "id": "coffee",
+      "firstReplyDialogueId": "private.01.first",
+      "followUps": [
+        { "id": "coffee-like", "choiceText": "커피 좋아하세요?", "replyDialogueId": "private.01.1" },
+        { "id": "coffee-kind", "choiceText": "어떤 커피 좋아하세요?", "replyDialogueId": "private.01.2" },
+        { "id": "coffee-together", "choiceText": "나중에 커피 한잔하시죠.", "replyDialogueId": "private.01.3" }
+      ]
+    },
+    {
+      "id": "meal",
+      "firstReplyDialogueId": "private.02.first",
+      "followUps": [
+        { "id": "meal-food", "choiceText": "좋아하는 음식 있으세요?", "replyDialogueId": "private.02.1" },
+        { "id": "meal-alone", "choiceText": "혼자 드시는 편이에요?", "replyDialogueId": "private.02.2" },
+        { "id": "meal-together", "choiceText": "나중에 같이 드시면 되겠네요.", "replyDialogueId": "private.02.3" }
+      ]
+    },
+    {
+      "id": "music",
+      "firstReplyDialogueId": "private.03.first",
+      "followUps": [
+        { "id": "music-kind", "choiceText": "어떤 음악 들으세요?", "replyDialogueId": "private.03.1" },
+        { "id": "music-recommend", "choiceText": "추천해 주실 만한 곡 있어요?", "replyDialogueId": "private.03.2" },
+        { "id": "music-next", "choiceText": "다음에 꼭 알려 주세요.", "replyDialogueId": "private.03.3" }
+      ]
+    },
+    {
+      "id": "weekend",
+      "firstReplyDialogueId": "private.04.first",
+      "followUps": [
+        { "id": "weekend-routine", "choiceText": "주말에는 주로 뭐 하세요?", "replyDialogueId": "private.04.1" },
+        { "id": "weekend-outside", "choiceText": "밖에 나가는 건 안 좋아하세요?", "replyDialogueId": "private.04.2" },
+        { "id": "weekend-with-me", "choiceText": "저랑 가면 재미있을 텐데요.", "replyDialogueId": "private.04.3" }
+      ]
+    },
+    {
+      "id": "name",
+      "firstReplyDialogueId": "private.05.first",
+      "followUps": [
+        { "id": "name-record", "choiceText": "제 기록은 어떤가요?", "replyDialogueId": "private.05.1" },
+        { "id": "name-praise", "choiceText": "대리님이 그렇게 말씀해 주시니 좋네요.", "replyDialogueId": "private.05.2" },
+        { "id": "name-future", "choiceText": "앞으로도 잘하겠습니다.", "replyDialogueId": "private.05.3" }
+      ]
+    },
+    {
+      "id": "tired",
+      "firstReplyDialogueId": "private.06.first",
+      "followUps": [
+        { "id": "tired-much", "choiceText": "많이 피곤하세요?", "replyDialogueId": "private.06.1" },
+        { "id": "tired-rest", "choiceText": "좀 쉬엄쉬엄 하세요.", "replyDialogueId": "private.06.2" },
+        { "id": "tired-care", "choiceText": "대리님도 무리하지 마세요.", "replyDialogueId": "private.06.3" }
+      ]
+    },
+    {
+      "id": "weather",
+      "firstReplyDialogueId": "private.07.first",
+      "followUps": [
+        { "id": "weather-outside", "choiceText": "밖은 날씨가 어떤가요?", "replyDialogueId": "private.07.1" },
+        { "id": "weather-want-leave", "choiceText": "저도 여기서 빨리 나가고 싶네요.", "replyDialogueId": "private.07.2" },
+        { "id": "weather-after", "choiceText": "끝나면 좀 돌아다녀야겠어요.", "replyDialogueId": "private.07.3" }
+      ]
+    },
+    {
+      "id": "movie",
+      "firstReplyDialogueId": "private.08.first",
+      "followUps": [
+        { "id": "movie-like", "choiceText": "영화 좋아하세요?", "replyDialogueId": "private.08.1" },
+        { "id": "movie-horror", "choiceText": "공포 영화도 좋아하세요?", "replyDialogueId": "private.08.2" },
+        { "id": "movie-now", "choiceText": "저도 지금 충분히 무섭습니다.", "replyDialogueId": "private.08.3" }
+      ]
+    },
+    {
+      "id": "work",
+      "firstReplyDialogueId": "private.09.first",
+      "followUps": [
+        { "id": "work-busy", "choiceText": "대리님도 일이 많으시네요.", "replyDialogueId": "private.09.1" },
+        { "id": "work-player", "choiceText": "저는 어떤가요?", "replyDialogueId": "private.09.2" },
+        { "id": "work-future", "choiceText": "앞으로도 같이 일하면 좋겠네요.", "replyDialogueId": "private.09.3" }
+      ]
+    },
+    {
+      "id": "daily",
+      "firstReplyDialogueId": "private.10.first",
+      "followUps": [
+        { "id": "daily-curious", "choiceText": "그냥 궁금해서요.", "replyDialogueId": "private.10.1" },
+        { "id": "daily-bored", "choiceText": "심심하지는 않으세요?", "replyDialogueId": "private.10.2" },
+        { "id": "daily-contact", "choiceText": "그럼 제가 가끔 연락드릴게요.", "replyDialogueId": "private.10.3" }
+      ]
+    }
+  ],
+  "dialogues": [
+    { "id": "private.low.01.1", "type": "private", "lines": [{ "speaker": "elly", "text": "업무 중입니다. 전달하실 사항 있으신가요?" }], "choices": [], "end": true },
+    { "id": "private.low.01.2", "type": "private", "lines": [{ "speaker": "elly", "text": "무슨 일 있으세요?" }], "choices": [], "end": true },
+    { "id": "private.low.01.no-response", "type": "private", "lines": [], "choices": [], "end": true },
+    { "id": "private.low.02.1", "type": "private", "lines": [{ "speaker": "elly", "text": "서류 정리하고 있어요. 무슨 일 있으신가요?" }], "choices": [], "end": true },
+    { "id": "private.low.02.2", "type": "private", "lines": [{ "speaker": "elly", "text": "일하고 있습니다. 혹시 문제가 생겼나요?" }], "choices": [], "end": true },
+    { "id": "private.low.02.3", "type": "private", "lines": [{ "speaker": "elly", "text": "업무 중이에요. 필요한 사항 있으시면 말씀해 주세요." }], "choices": [], "end": true },
+    { "id": "private.low.03.1", "type": "private", "lines": [{ "speaker": "elly", "text": "저야 뭐 일하고 있죠~ 무슨 일 있으세요?" }], "choices": [], "end": true },
+    { "id": "private.low.03.2", "type": "private", "lines": [{ "speaker": "elly", "text": "보고서 보고 있어요. 혹시 궁금한 거 있으세요?" }], "choices": [], "end": true },
+    { "id": "private.low.03.3", "type": "private", "lines": [{ "speaker": "elly", "text": "일하고 있죠. 갑자기 왜요? ㅎㅎ" }], "choices": [], "end": true },
+    { "id": "private.low.03.4", "type": "private", "lines": [{ "speaker": "elly", "text": "별일 없으시면 업무에 집중해 주세요!" }], "choices": [], "end": true },
+    { "id": "private.01.first", "type": "private", "lines": [{ "speaker": "elly", "text": "커피 마시면서 서류 보고 있어요. 오늘따라 좀 졸리네요." }], "choices": [], "end": true },
+    { "id": "private.02.first", "type": "private", "lines": [{ "speaker": "elly", "text": "퇴근하고 뭐 먹을지 고민 중이었어요. 이런 건 매일 고민해도 답이 안 나오네요." }], "choices": [], "end": true },
+    { "id": "private.03.first", "type": "private", "lines": [{ "speaker": "elly", "text": "음악 들으면서 일하고 있어요. 조용하면 오히려 집중이 잘 안 되더라고요." }], "choices": [], "end": true },
+    { "id": "private.04.first", "type": "private", "lines": [{ "speaker": "elly", "text": "일하고 있죠. 주말만 기다리면서요." }], "choices": [], "end": true },
+    { "id": "private.05.first", "type": "private", "lines": [{ "speaker": "elly", "text": "근무 기록 정리하고 있었어요. 마침 {playerName} 님 이름도 보이네요." }], "choices": [], "end": true },
+    { "id": "private.06.first", "type": "private", "lines": [{ "speaker": "elly", "text": "잠깐 스트레칭하고 있었어요. 계속 앉아 있으니까 어깨가 뻐근하네요." }], "choices": [], "end": true },
+    { "id": "private.07.first", "type": "private", "lines": [{ "speaker": "elly", "text": "잠깐 창밖 보고 있었어요. 하루 종일 안에만 있으니까 시간이 어떻게 가는지도 모르겠네요." }], "choices": [], "end": true },
+    { "id": "private.08.first", "type": "private", "lines": [{ "speaker": "elly", "text": "일하면서 오늘 집에 가면 무슨 영화 볼지 생각하고 있었어요." }], "choices": [], "end": true },
+    { "id": "private.09.first", "type": "private", "lines": [{ "speaker": "elly", "text": "메일 답장하고 있었어요. 오늘따라 연락이 많이 오네요." }], "choices": [], "end": true },
+    { "id": "private.10.first", "type": "private", "lines": [{ "speaker": "elly", "text": "잠깐 쉬고 있었어요. 왜요?" }], "choices": [], "end": true },
+    { "id": "private.01.1", "type": "private", "lines": [{ "speaker": "elly", "text": "네. 하루에 두 잔은 꼭 마시는 것 같아요. 안 좋은 습관이죠." }], "choices": [], "end": true },
+    { "id": "private.01.2", "type": "private", "lines": [{ "speaker": "elly", "text": "그냥 아메리카노요. 가끔은 달달한 것도 먹는데, 일할 때는 깔끔한 게 좋더라고요." }], "choices": [], "end": true },
+    { "id": "private.01.3", "type": "private", "lines": [{ "speaker": "elly", "text": "좋아요. 여기 근처에 괜찮은 곳 있는데, 나중에 알려 드릴게요." }], "choices": [], "end": true },
+    { "id": "private.02.1", "type": "private", "lines": [{ "speaker": "elly", "text": "딱히 가리는 건 없어요. 맛있는 건 웬만하면 다 좋아해요." }], "choices": [], "end": true },
+    { "id": "private.02.2", "type": "private", "lines": [{ "speaker": "elly", "text": "그때그때 달라요. 혼자 먹는 것도 편하고, 같이 먹으면 또 재미있고요." }], "choices": [], "end": true },
+    { "id": "private.02.3", "type": "private", "lines": [{ "speaker": "elly", "text": "그러네요. 메뉴는 그때 정하는 걸로 할까요?" }], "choices": [], "end": true },
+    { "id": "private.03.1", "type": "private", "lines": [{ "speaker": "elly", "text": "요즘은 잔잔한 거 많이 들어요. 기분에 따라 좀 다르긴 한데." }], "choices": [], "end": true },
+    { "id": "private.03.2", "type": "private", "lines": [{ "speaker": "elly", "text": "갑자기 물어보니까 생각이 안 나네요. 좋은 곡 있으면 기억해 둘게요." }], "choices": [], "end": true },
+    { "id": "private.03.3", "type": "private", "lines": [{ "speaker": "elly", "text": "알겠어요. 기억하고 있을게요~" }], "choices": [], "end": true },
+    { "id": "private.04.1", "type": "private", "lines": [{ "speaker": "elly", "text": "늦잠 자고, 맛있는 거 먹고. 별거 안 해요." }], "choices": [], "end": true },
+    { "id": "private.04.2", "type": "private", "lines": [{ "speaker": "elly", "text": "좋아하죠. 근데 누구랑 가느냐에 따라 좀 다른 것 같아요." }], "choices": [], "end": true },
+    { "id": "private.04.3", "type": "private", "lines": [{ "speaker": "elly", "text": "오, 자신 있으신데요? ㅎㅎ 기대해 볼게요." }], "choices": [], "end": true },
+    { "id": "private.05.1", "type": "private", "lines": [{ "speaker": "elly", "text": "잘하고 계시죠. 제가 괜히 칭찬하는 거 아니에요." }], "choices": [], "end": true },
+    { "id": "private.05.2", "type": "private", "lines": [{ "speaker": "elly", "text": "그래요? 듣기 좋으라고 하는 말은 아닌데." }], "choices": [], "end": true },
+    { "id": "private.05.3", "type": "private", "lines": [{ "speaker": "elly", "text": "네. 저도 계속 응원할게요." }], "choices": [], "end": true },
+    { "id": "private.06.1", "type": "private", "lines": [{ "speaker": "elly", "text": "좀요. 그래도 이 정도는 괜찮아요." }], "choices": [], "end": true },
+    { "id": "private.06.2", "type": "private", "lines": [{ "speaker": "elly", "text": "저 걱정해 주시는 거예요? 고마워요." }], "choices": [], "end": true },
+    { "id": "private.06.3", "type": "private", "lines": [{ "speaker": "elly", "text": "알겠어요. {playerName} 님도요." }], "choices": [], "end": true },
+    { "id": "private.07.1", "type": "private", "lines": [{ "speaker": "elly", "text": "나쁘지 않아요. 이런 날은 밖에 좀 나가고 싶은데." }], "choices": [], "end": true },
+    { "id": "private.07.2", "type": "private", "lines": [{ "speaker": "elly", "text": "그럴 만하죠. 조금만 더 힘내세요." }], "choices": [], "end": true },
+    { "id": "private.07.3", "type": "private", "lines": [{ "speaker": "elly", "text": "좋아요. 맛있는 것도 드시고, 기분 전환도 하시고요." }], "choices": [], "end": true },
+    { "id": "private.08.1", "type": "private", "lines": [{ "speaker": "elly", "text": "네. 시간 나면 한 편씩 보는 편이에요." }], "choices": [], "end": true },
+    { "id": "private.08.2", "type": "private", "lines": [{ "speaker": "elly", "text": "글쎄요. 굳이 돈 내고 무서워해야 하나 싶기도 하고요. ㅎㅎ" }], "choices": [], "end": true },
+    { "id": "private.08.3", "type": "private", "lines": [{ "speaker": "elly", "text": "아, 그러네요. 오늘은 공포 영화 말고 다른 거 보셔야겠어요." }], "choices": [], "end": true },
+    { "id": "private.09.1", "type": "private", "lines": [{ "speaker": "elly", "text": "뭐, 다들 그렇죠. 그래도 같이 일하는 분들이 괜찮아서 다행이에요." }], "choices": [], "end": true },
+    { "id": "private.09.2", "type": "private", "lines": [{ "speaker": "elly", "text": "같이 일하기 편한 분이죠. 그게 생각보다 큰 장점이에요." }], "choices": [], "end": true },
+    { "id": "private.09.3", "type": "private", "lines": [{ "speaker": "elly", "text": "그러게요. 이번 업무 끝나도 종종 볼 수 있으면 좋겠어요." }], "choices": [], "end": true },
+    { "id": "private.10.1", "type": "private", "lines": [{ "speaker": "elly", "text": "아, 그래요? 저는 별일 없어요." }], "choices": [], "end": true },
+    { "id": "private.10.2", "type": "private", "lines": [{ "speaker": "elly", "text": "가끔요. 계속 일 이야기만 하면 재미없잖아요." }], "choices": [], "end": true },
+    { "id": "private.10.3", "type": "private", "lines": [{ "speaker": "elly", "text": "너무 자주는 말고요. ㅎㅎ 일도 하셔야죠." }], "choices": [], "end": true }
+  ]
+}

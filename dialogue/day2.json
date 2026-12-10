@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "status": "authored",
+  "dialogues": [
+    {
+      "id": "day2.prework.greeting",
+      "type": "prework",
+      "day": 2,
+      "time": "PM11",
+      "priority": 2,
+      "lines": [
+        { "speaker": "elly", "text": "안녕하세요~ 어제는 잘 들어가셨어요?" },
+        { "speaker": "elly", "text": "어제 근무 기록 확인했는데, 처음 하시는 분치고 상황 판단이 꽤 빠르시더라고요. 설명드린 것도 금방 이해하시고." },
+        { "speaker": "elly", "text": "덕분에 저도 한결 마음이 놓였어요." },
+        { "speaker": "elly", "text": "아, 오늘은 전달 사항이 하나 있어요. 발전기 하나가 고장 나서 전력 공급이 조금 부족해졌거든요." },
+        { "speaker": "elly", "text": "오늘부터는 보라색 버튼으로 자외선등을 켜도 배터리가 소모될 거예요. 필요한 순간에만 사용하시면 충분할 것 같아요." },
+        { "speaker": "elly", "text": "불편하게 해 드려서 미안해요." }
+      ],
+      "choices": [
+        { "id": "choice-a", "text": "네, 전력 관리에 신경 쓰겠습니다.", "affectionDelta": 2, "nextDialogueId": "day2.prework.choice-a" },
+        { "id": "choice-b", "text": "발전기는 언제 수리되나요?", "affectionDelta": 0, "nextDialogueId": "day2.prework.choice-b" },
+        { "id": "choice-c", "text": "좀 걱정되는데요.", "affectionDelta": 0, "nextDialogueId": "day2.prework.choice-c" }
+      ],
+      "end": false
+    },
+    {
+      "id": "day2.prework.choice-a",
+      "type": "prework",
+      "day": 2,
+      "time": "PM11",
+      "lines": [{ "speaker": "elly", "text": "역시 설명이 길어질 필요가 없네요. 오늘도 잘 부탁드려요." }],
+      "choices": [],
+      "end": true,
+      "event": "prework.dialogue_complete"
+    },
+    {
+      "id": "day2.prework.choice-b",
+      "type": "prework",
+      "day": 2,
+      "time": "PM11",
+      "lines": [{ "speaker": "elly", "text": "정비부에서 일정 잡고 있어요. 오래 걸리지는 않을 거예요." }],
+      "choices": [],
+      "end": true,
+      "event": "prework.dialogue_complete"
+    },
+    {
+      "id": "day2.prework.choice-c",
+      "type": "prework",
+      "day": 2,
+      "time": "PM11",
+      "lines": [{ "speaker": "elly", "text": "아무래도 그렇죠. 어제 하셨던 것처럼만 하시면 괜찮을 거예요." }],
+      "choices": [],
+      "end": true,
+      "event": "prework.dialogue_complete"
+    }
+  ]
+}

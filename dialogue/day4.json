@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "status": "authored",
+  "storyHooks": [
+    {
+      "id": "day4.pm11.major-narrative",
+      "day": 4,
+      "time": "PM11",
+      "status": "not-authored"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "day4.hint.start",
+      "type": "narrative",
+      "lines": [
+        { "speaker": "elly", "text": "오늘만 지나면 이제 하루 남았네요. 시간 진짜 빠르죠?" }
+      ],
+      "choices": [
+        { "id": "reply", "text": "그러게요. 처음에는 막막했는데.", "nextDialogueId": "day4.hint.second" }
+      ]
+    },
+    {
+      "id": "day4.hint.second",
+      "type": "narrative",
+      "lines": [
+        { "speaker": "elly", "text": "제가 처음부터 잘하실 것 같았어요 ㅋㅋ" }
+      ],
+      "choices": [
+        { "id": "reply", "text": "근무 끝나면 좀 쉴 수 있겠네요.", "nextDialogueId": "day4.hint.third" }
+      ]
+    },
+    {
+      "id": "day4.hint.third",
+      "type": "narrative",
+      "lines": [
+        { "speaker": "elly", "text": "그러게요~ 저도 좀 쉬고 싶어요." }
+      ],
+      "choices": [
+        { "id": "reply", "text": "쉬는 날에는 뭐 하세요?", "nextDialogueId": "day4.hint.finish" }
+      ]
+    },
+    {
+      "id": "day4.hint.finish",
+      "type": "narrative",
+      "lines": [
+        { "speaker": "elly", "text": "3일 뒤면 크리스마스네요? 제 생일이기도 한데 뭐 선물 주든지요 ㅋㅋ" }
+      ],
+      "choices": [],
+      "end": true
+    },
+    {
+      "id": "day4.prework.greeting",
+      "type": "prework",
+      "day": 4,
+      "time": "PM11",
+      "priority": 2,
+      "lines": [
+        { "speaker": "elly", "text": "오늘도 오셨네요. 반가워요!" },
+        { "speaker": "elly", "text": "어제 시설 상태가 썩 좋지 않았잖아요. 그런데도 별문제 없이 마무리하신 거 보고 조금 감탄했어요." },
+        { "speaker": "elly", "text": "제가 생각했던 것보다 훨씬 든든한 분이시네요." },
+        { "speaker": "elly", "text": "그런데 오늘은 좀 미안한 소식이 있어요. 격벽 구동부에 문제가 생겼는데 근무 전까지 수리를 못 했어요." },
+        { "speaker": "elly", "text": "간혹 버튼을 눌러도 격벽이 작동하지 않을 수 있어요. 그럴 때는 3초 정도 기다렸다가 다시 눌러 주세요." },
+        { "speaker": "elly", "text": "평소보다 조금 일찍 대응해 주시면 괜찮을 거예요. 정말 미안해요." }
+      ],
+      "choices": [
+        {
+          "id": "choice-a",
+          "text": "네, 여유 있게 대응하겠습니다.",
+          "affectionDelta": 2,
+          "nextDialogueId": "day4.prework.choice-a",
+          "nextDialogueByAffection": [
+            { "minimum": 61, "maximum": 79, "dialogueId": "day4.prework.affection-after-choice" },
+            { "minimum": 80, "maximum": 100, "dialogueId": "day4.prework.affection-after-choice-high" }
+          ]
+        },
+        {
+          "id": "choice-b",
+          "text": "수리가 안 된 상태에서 근무해도 괜찮은 건가요?",
+          "affectionDelta": 0,
+          "nextDialogueId": "day4.prework.choice-b",
+          "nextDialogueByAffection": [
+            { "minimum": 61, "maximum": 79, "dialogueId": "day4.prework.affection-after-choice" },
+            { "minimum": 80, "maximum": 100, "dialogueId": "day4.prework.affection-after-choice-high" }
+          ]
+        },
+        {
+          "id": "choice-c",
+          "text": "계속 시설에 문제가 생기네요.",
+          "affectionDelta": 0,
+          "nextDialogueId": "day4.prework.choice-c",
+          "nextDialogueByAffection": [
+            { "minimum": 61, "maximum": 79, "dialogueId": "day4.prework.affection-after-choice" },
+            { "minimum": 80, "maximum": 100, "dialogueId": "day4.prework.affection-after-choice-high" }
+          ]
+        }
+      ],
+      "end": false
+    },
+    {
+      "id": "day4.prework.choice-a",
+      "type": "prework",
+      "day": 4,
+      "time": "PM11",
+      "lines": [{ "speaker": "elly", "text": "고마워요. {playerName} 님 덕분에 제가 마음이 놓이네요." }],
+      "choices": [],
+      "end": true
+    },
+    {
+      "id": "day4.prework.choice-b",
+      "type": "prework",
+      "day": 4,
+      "time": "PM11",
+      "lines": [{ "speaker": "elly", "text": "작동 자체가 불가능한 건 아니에요. 그래도 불안하실 만하죠. 오늘은 조금 더 신경 써 주세요." }],
+      "choices": [],
+      "end": true
+    },
+    {
+      "id": "day4.prework.choice-c",
+      "type": "prework",
+      "day": 4,
+      "time": "PM11",
+      "lines": [{ "speaker": "elly", "text": "그러게요. 좋은 환경에서 일하게 해 드렸으면 좋았을 텐데. 미안해요." }],
+      "choices": [],
+      "end": true
+    },
+    {
+      "id": "day4.prework.affection-after-choice",
+      "type": "prework",
+      "day": 4,
+      "time": "PM11",
+      "conditions": { "affectionMin": 61, "affectionMax": 79 },
+      "lines": [{ "speaker": "elly", "text": "이제 이틀 남았네요. 다 끝나면 좀 편하게 이야기할 수 있겠어요." }],
+      "choices": [],
+      "end": true,
+      "event": "prework.dialogue_complete"
+    },
+    {
+      "id": "day4.prework.affection-after-choice-high",
+      "type": "prework",
+      "day": 4,
+      "time": "PM11",
+      "conditions": { "affectionMin": 80, "affectionMax": 100 },
+      "lines": [{ "speaker": "elly", "text": "이제 이틀 남았네요. 남은 근무도 잘 마무리하면 좋겠어요." }],
+      "choices": [],
+      "end": true,
+      "event": "prework.dialogue_complete"
+    }
+  ]
+}

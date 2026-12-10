@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "status": "partially-authored",
+  "events": [
+    {
+      "eventId": "front_alarm_first",
+      "minimumDay": 1,
+      "choiceText": "이상현상 보고하기",
+      "reportText": "정면에서 경보가 울립니다.",
+      "status": "authored",
+      "replyDialogueId": "report.front-alarm.reply"
+    },
+    {
+      "eventId": "front_defense_success",
+      "minimumDay": 1,
+      "choiceText": "이상현상 보고하기",
+      "reportText": "격벽 너머에서 무언가 두드리는 소리가 났습니다.",
+      "status": "authored",
+      "replyDialogueId": "report.front-defense.reply"
+    },
+    {
+      "eventId": "crawler_crawl_first",
+      "minimumDay": 1,
+      "choiceText": "이상현상 보고하기",
+      "reportText": "왼쪽에서 기어오는 듯한 소리가 들립니다.",
+      "status": "authored",
+      "replyDialogueId": "report.crawler-crawl.reply"
+    },
+    {
+      "eventId": "crawler_arm_seen_first",
+      "minimumDay": 1,
+      "choiceText": "이상현상 보고하기",
+      "reportText": "왼쪽 통로에서 사람 팔 같은 게 보입니다.",
+      "status": "authored",
+      "replyDialogueId": "report.crawler-arm.reply"
+    },
+    {
+      "eventId": "shy_laugh_first",
+      "minimumDay": 1,
+      "choiceText": "이상현상 보고하기",
+      "reportText": "오른쪽에서 웃음소리가 들립니다.",
+      "status": "authored",
+      "replyDialogueId": "report.shy-laugh.reply"
+    },
+    {
+      "eventId": "battery_low_first",
+      "minimumDay": 1,
+      "choiceText": "이상현상 보고하기",
+      "reportText": "배터리가 얼마 남지 않았습니다.",
+      "status": "authored",
+      "replyDialogueId": "report.battery-low.reply"
+    },
+    {
+      "eventId": "left_corridor_debris_first",
+      "minimumDay": 3,
+      "choiceText": "이상현상 보고하기",
+      "reportText": "왼쪽 통로에 잔해가 떨어져 있습니다.",
+      "status": "authored",
+      "replyDialogueId": "report.left-debris.reply"
+    },
+    {
+      "eventId": "gate_failure_first",
+      "minimumDay": 4,
+      "choiceText": "이상현상 보고하기",
+      "reportText": "격벽이 작동하지 않습니다.",
+      "status": "authored",
+      "replyDialogueId": "report.gate-failure.reply"
+    },
+    {
+      "eventId": "false_siren_first",
+      "minimumDay": 4,
+      "choiceText": "이상현상 보고하기",
+      "reportText": "사이렌이 잠깐 울렸다가 꺼졌습니다.",
+      "status": "authored",
+      "replyDialogueId": "report.false-siren.reply"
+    }
+  ],
+  "dialogues": [
+    { "id": "report.front-alarm.reply", "type": "report", "priority": 3, "lines": [
+      { "speaker": "elly", "text": "정면 관리 대상이 접근하고 있다는 신호예요. 초록색 버튼으로 격벽을 닫아 주세요." },
+      { "speaker": "elly", "text": "비명까지 들리면 꽤 가까이 온 거니까 조금 서두르시는 게 좋아요." }
+    ], "choices": [], "end": true },
+    { "id": "report.front-defense.reply", "type": "report", "priority": 3, "lines": [
+      { "speaker": "elly", "text": "잘 막으셨어요. 그 소리가 났다면 격벽까지 접근했다가 물러난 거예요." },
+      { "speaker": "elly", "text": "다시 접근하는 신호가 없다면 격벽을 열어 두셔도 돼요. 배터리도 아껴야 하니까요." }
+    ], "choices": [], "end": true },
+    { "id": "report.crawler-crawl.reply", "type": "report", "priority": 3, "lines": [
+      { "speaker": "elly", "text": "아, 왼쪽 관리 대상이 움직이고 있나 봐요. 가까워질수록 소리가 반복해서 들릴 거예요." },
+      { "speaker": "elly", "text": "자외선등을 켜면 물러나니까 너무 놀라지 마세요." }
+    ], "choices": [], "end": true },
+    { "id": "report.crawler-arm.reply", "type": "report", "priority": 3, "lines": [
+      { "speaker": "elly", "text": "직접 보고 계시면 더 가까이 오지는 않을 거예요." },
+      { "speaker": "elly", "text": "자외선등을 잠깐 켜 두세요. 안쪽으로 물러나는 게 보이실 거예요." }
+    ], "choices": [], "end": true },
+    { "id": "report.shy-laugh.reply", "type": "report", "priority": 3, "lines": [
+      { "speaker": "elly", "text": "오른쪽 관리 대상이에요. 웃음소리가 커질수록 가까이 왔다고 생각하시면 돼요." },
+      { "speaker": "elly", "text": "가스가 충분히 퍼지기까지 시간이 조금 걸리니까 미리 작동시켜 주세요." },
+      { "speaker": "elly", "text": "그리고 가스를 분사하는 동안에는 자외선등 효과가 없어진다는 점도 기억해 주시고요." }
+    ], "choices": [], "end": true },
+    { "id": "report.battery-low.reply", "type": "report", "priority": 3, "lines": [
+      { "speaker": "elly", "text": "아, 벌써요? 격벽이랑 자외선등은 필요한 순간에만 사용해 주세요." },
+      { "speaker": "elly", "text": "전력이 완전히 떨어지면 두 장치 모두 작동하지 않아요. 남은 시간도 한번 확인해 보시고요." }
+    ], "choices": [], "end": true },
+    { "id": "report.left-debris.reply", "type": "report", "priority": 3, "lines": [
+      { "speaker": "elly", "text": "아, 그쪽까지 떨어졌구나. 시야가 좀 가려지겠네요. 미안해요." },
+      { "speaker": "elly", "text": "오늘은 기어오는 소리가 들리면 자외선등을 조금 일찍 켜 주시는 게 좋겠어요." }
+    ], "choices": [], "end": true },
+    { "id": "report.gate-failure.reply", "type": "report", "priority": 3, "lines": [
+      { "speaker": "elly", "text": "아이고, 결국 말썽이네요. 3초 정도 지나면 다시 누르실 수 있을 거예요." },
+      { "speaker": "elly", "text": "오늘은 경보가 울리면 평소보다 조금 일찍 닫아 주세요. 미안해요." }
+    ], "choices": [], "end": true },
+    { "id": "report.false-siren.reply", "type": "report", "priority": 3, "lines": [
+      { "speaker": "elly", "text": "잠깐 돌다가 바로 꺼진 거죠? 접촉 불량일 거예요." },
+      { "speaker": "elly", "text": "실제로 관리 대상이 접근 중이면 경보가 계속 울리니까 구분하실 수 있을 거예요." }
+    ], "choices": [], "end": true }
+  ]
+}

@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.blend
+*.blend[0-9]*
+*.bak
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/

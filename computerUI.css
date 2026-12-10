@@ -1,0 +1,370 @@
+.computer-ui {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 65%);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.computer-ui.is-visible {
+  opacity: 1;
+}
+
+.computer-ui__frame {
+  position: relative;
+  width: min(106.6667vh, calc(100vw - 5rem));
+  aspect-ratio: 4 / 3;
+  color: #101510;
+  font: 14px/1.4 "Malgun Gothic", sans-serif;
+}
+
+.computer-ui button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.computer-ui button:focus-visible {
+  outline: 2px dotted #f2f1d7;
+  outline-offset: 2px;
+}
+
+.computer-ui__exit {
+  position: absolute;
+  top: 0;
+  right: -34px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #9a9d8e;
+  background: #252e26;
+  color: #e6e8d8;
+  font-size: 22px !important;
+  line-height: 1 !important;
+}
+
+.computer-ui__screen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 4px ridge #b6b9aa;
+  background: #111c19;
+}
+
+.computer-ui__system-title {
+  padding: 5px 9px;
+  border-bottom: 1px solid #171d17;
+  background: #455b4c;
+  color: #f0f0df;
+  font-weight: 700;
+}
+
+.computer-ui__desktop {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.computer-ui__icons {
+  display: grid;
+  grid-auto-rows: minmax(72px, auto);
+  justify-items: center;
+  width: 100px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 10px 6px;
+  gap: 8px;
+}
+
+.computer-ui__icon {
+  display: grid;
+  width: 86px;
+  place-items: center;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #e1e6d9;
+  text-align: center;
+}
+
+.computer-ui__icon:hover,
+.computer-ui__icon:focus-visible {
+  border-color: #9daea1;
+  background: #252e26;
+}
+
+.computer-ui__icon svg {
+  width: 38px;
+  height: 38px;
+  fill: #b6b9aa;
+  stroke: #252e26;
+  stroke-width: 2;
+  stroke-linejoin: miter;
+}
+
+.computer-ui__status {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-top: 2px ridge #e0e1d3;
+  background: #b6b9aa;
+  font-size: 12px;
+}
+
+.computer-ui__status span {
+  padding: 2px 6px;
+  border: 1px inset #e0e1d3;
+}
+
+.computer-ui__status span:last-child {
+  flex: 1;
+  text-align: right;
+}
+
+.computer-ui__window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border: 3px ridge #e3e3d8;
+  background: #b6b9aa;
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 50%);
+}
+
+.computer-ui__window-title {
+  display: flex;
+  min-height: 27px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 2px 7px;
+  background: #455b4c;
+  color: #f2f1e4;
+  font-weight: 700;
+}
+
+.computer-ui__window-title button,
+.computer-ui__dialog-actions button {
+  border: 2px outset #ececdd;
+  border-radius: 0;
+  background: #b6b9aa;
+  color: #111;
+}
+
+.computer-ui__window-title button:active,
+.computer-ui__dialog-actions button:active {
+  border-style: inset;
+}
+
+.computer-ui__window-title button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  line-height: 1;
+}
+
+.computer-ui__document {
+  inset: 8% 8% 8% 24%;
+}
+
+.computer-ui__document-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin: 8px;
+  padding: 12px;
+  border: 2px inset #e8e8da;
+  background: #e5e5d7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.computer-ui__guide-title {
+  margin: 0 0 6px;
+  color: #111c19;
+  font-size: 1.4em;
+  text-align: center;
+}
+
+.computer-ui__guide-classification {
+  margin: 0 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #455b4c;
+  color: #455b4c;
+  font-size: 0.9em;
+  text-align: center;
+}
+
+.computer-ui__guide-section {
+  margin: 0 0 22px;
+}
+
+.computer-ui__guide-section h3 {
+  margin: 0 0 12px;
+  padding: 5px 8px;
+  border-left: 4px solid #455b4c;
+  background: #d3d5c7;
+  color: #111c19;
+  font-size: 1.1em;
+}
+
+.computer-ui__guide-section h4 {
+  margin: 18px 0 8px;
+  color: #252e26;
+  font-size: 1.05em;
+}
+
+.computer-ui__guide-section h5 {
+  margin: 12px 0 4px;
+  color: #455b4c;
+  font-size: 1em;
+}
+
+.computer-ui__guide-section p {
+  margin: 6px 0 10px;
+  line-height: 1.6;
+}
+
+.computer-ui__guide-section p.is-bullet {
+  padding-left: 1em;
+  text-indent: -1em;
+}
+
+.computer-ui__switch-swatch {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.4em;
+  border: 1px solid #252e26;
+  vertical-align: -0.05em;
+}
+
+.computer-ui__switch-swatch.is-green { background: #6e9772; }
+.computer-ui__switch-swatch.is-yellow { background: #bd8500; }
+.computer-ui__switch-swatch.is-violet { background: #702074; }
+
+.computer-ui__document-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 8px 8px;
+}
+
+.computer-ui__document-actions.is-order {
+  justify-content: center;
+}
+
+.computer-ui__order-classification {
+  margin: 0 0 24px;
+  color: #455b4c;
+  font-size: 0.9em;
+}
+
+.computer-ui__order-title {
+  margin: 0 0 28px;
+  font-size: 1.4em;
+  text-align: center;
+}
+
+.computer-ui__order-paragraph {
+  margin: 18px 0;
+  line-height: 1.8;
+}
+
+.computer-ui__order-signature {
+  margin: 30px 0 8px;
+  text-align: right;
+}
+
+.computer-ui__document-actions button {
+  min-width: 74px;
+  padding: 4px 10px;
+  border: 2px outset #ececdd;
+  border-radius: 0;
+  background: #b6b9aa;
+  color: #111;
+}
+
+.computer-ui__document-actions button:active {
+  border-style: inset;
+}
+
+.computer-ui__dialog {
+  top: 50%;
+  left: 50%;
+  width: min(78%, 380px);
+  transform: translate(-50%, -50%);
+}
+
+.computer-ui__dialog.is-error .computer-ui__window-title {
+  background: #a94a3c;
+}
+
+.computer-ui__dialog-content {
+  padding: 10px 14px 14px;
+}
+
+.computer-ui__dialog-content p {
+  min-height: 2.8em;
+  margin: 4px 0 16px;
+  white-space: pre-wrap;
+}
+
+.computer-ui__password-form {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.computer-ui__password-form input {
+  width: 100%;
+  padding: 5px;
+  border: 2px inset #e8e8da;
+  border-radius: 0;
+  background: #e5e5d7;
+  color: #111;
+  font: inherit;
+}
+
+.computer-ui__password-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.computer-ui__password-info span:last-child {
+  margin-left: auto;
+}
+
+.computer-ui__lockout-info {
+  margin-bottom: 12px;
+}
+
+.computer-ui__password-error {
+  color: #7d3029;
+}
+
+.computer-ui__dialog-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.computer-ui__dialog-actions button {
+  min-width: 74px;
+  padding: 4px 10px;
+}
+
+@media (max-width: 560px), (max-height: 450px) {
+  .computer-ui__frame { font-size: 11px; }
+  .computer-ui__icons { grid-auto-rows: 52px; width: 72px; gap: 2px; padding: 4px; }
+  .computer-ui__icon { width: 64px; }
+  .computer-ui__icon svg { width: 26px; height: 26px; }
+  .computer-ui__status { font-size: 10px; }
+  .computer-ui__document { inset: 4% 4% 4% 24%; }
+}

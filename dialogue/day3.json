@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "authored",
+  "dialogues": [
+    {
+      "id": "day3.prework.greeting",
+      "type": "prework",
+      "day": 3,
+      "time": "PM11",
+      "priority": 2,
+      "lines": [
+        { "speaker": "elly", "text": "{playerName} 님, 안녕하세요!" },
+        { "speaker": "elly", "text": "이제 제가 옆에서 일일이 설명드릴 필요는 없겠어요. 이틀 만에 이 정도로 적응하시는 분은 흔치 않은데." },
+        { "speaker": "elly", "text": "일을 센스 있게 하시는 것 같아요." },
+        { "speaker": "elly", "text": "오늘은 기계 돌아가는 소리가 평소보다 좀 클 거예요. 근무에 크게 지장이 있을 정도는 아니고, 정비부에도 이야기해 뒀으니 곧 괜찮아질 거예요." },
+        { "speaker": "elly", "text": "조금 거슬리실 텐데 미안해요." }
+      ],
+      "choices": [
+        { "id": "choice-a", "text": "괜찮습니다. 잘 해보겠습니다.", "affectionDelta": 2, "nextDialogueId": "day3.prework.choice-a" },
+        { "id": "choice-b", "text": "소리로 관리 대상을 구분하기 어렵지 않을까요?", "affectionDelta": 0, "nextDialogueId": "day3.prework.choice-b" },
+        { "id": "choice-c", "text": "알겠습니다.", "affectionDelta": 0, "nextDialogueId": "day3.prework.choice-c" }
+      ],
+      "end": false
+    },
+    {
+      "id": "day3.prework.choice-a",
+      "type": "prework",
+      "day": 3,
+      "time": "PM11",
+      "lines": [{ "speaker": "elly", "text": "그렇게 말씀해 주시니 좋네요. 고마워요." }],
+      "choices": [],
+      "end": false,
+      "nextDialogueId": "day3.prework.affection-after-choice"
+    },
+    {
+      "id": "day3.prework.choice-b",
+      "type": "prework",
+      "day": 3,
+      "time": "PM11",
+      "lines": [{ "speaker": "elly", "text": "좋은 지적이에요. 그래도 관리 대상들 소리는 주변 소음과 조금 다르니까 구분하실 수 있을 거예요." }],
+      "choices": [],
+      "end": false,
+      "nextDialogueId": "day3.prework.affection-after-choice"
+    },
+    {
+      "id": "day3.prework.choice-c",
+      "type": "prework",
+      "day": 3,
+      "time": "PM11",
+      "lines": [{ "speaker": "elly", "text": "네. 오늘도 잘 부탁드릴게요." }],
+      "choices": [],
+      "end": false,
+      "nextDialogueId": "day3.prework.affection-after-choice"
+    },
+    {
+      "id": "day3.prework.affection-after-choice",
+      "type": "prework",
+      "day": 3,
+      "time": "PM11",
+      "conditions": { "affectionMin": 61, "affectionMax": 100 },
+      "lines": [{ "speaker": "elly", "text": "그러고 보니 저희도 벌써 3일째네요." }],
+      "choices": [],
+      "end": true,
+      "event": "prework.dialogue_complete"
+    }
+  ]
+}
