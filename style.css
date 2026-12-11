@@ -588,8 +588,8 @@ body {
   z-index: 4;
   display: block;
   background:
-    linear-gradient(to right, transparent 40%, rgb(17 28 25 / 75%) 100%),
-    #111c19 url("./assets/title.webp") left center / cover no-repeat;
+    linear-gradient(to right, transparent 40%, #111c19 70%),
+    #111c19 url("./assets/screeen.png") left center / cover no-repeat;
   color: #d5d9cd;
   font-family: "Malgun Gothic", sans-serif;
 }
